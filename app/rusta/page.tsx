@@ -35,6 +35,7 @@ import {
   Server,
   ShieldCheck,
   Sparkles,
+  Target,
   Terminal,
   Trophy,
   Webhook,
@@ -87,7 +88,7 @@ const shimProblems = [
 // ── Preserved Thinking, per vendor ───────────────────────────────────────────
 const preservedThinking = [
   { field: 'Wire field', kimi: 'thinking.keep', glm: 'thinking.clear_thinking', deepseek: 'reasoning_content, echoed in the history' },
-  { field: 'Enabled', kimi: '"all"', glm: 'false', deepseek: 'always, on requests that carry tools' },
+  { field: 'Enabled', kimi: '"all"', glm: 'false', deepseek: 'always: every earlier step, empty when it had none' },
   { field: 'Disabled', kimi: 'field omitted', glm: 'true', deepseek: '—' },
   {
     field: 'Sent to',
@@ -95,7 +96,7 @@ const preservedThinking = [
     glm: 'every thinking model',
     deepseek: 'every model',
   },
-  { field: 'Default when unset', kimi: 'on, whenever thinking is on', glm: 'the endpoint decides', deepseek: 'replayed' },
+  { field: 'Default when unset', kimi: 'on, whenever thinking is on', glm: 'on, whenever the model thinks', deepseek: 'replayed' },
 ]
 
 // ── The harness ──────────────────────────────────────────────────────────────
@@ -108,7 +109,7 @@ const harness = [
   {
     icon: Layers,
     title: 'Progressive tool disclosure',
-    desc: 'A large MCP server does not flood the tool table. A server with more than ten tools is deferred: announced by name and the first sentence or clause of its description, and loaded with select_tools when the model needs it — except the tools its preload list keeps in the table, which the model holds from the first request. deferred = true/false on a server, or default_deferred under [mcp], overrides the rule. A tool the model calls before loading it still runs; when its arguments do not fit, the answer lists every mismatch and gives the tool’s parameters.',
+    desc: 'A large MCP server does not flood the tool table. A server with more than ten tools is deferred: announced by name and the first sentence or clause of its description, and loaded with select_tools when the model needs it — except the tools its preload list keeps in the table, which the model holds from the first request. deferred = true/false on a server, or default_deferred under [mcp], overrides the rule. A tool the model calls before loading it still runs; when its arguments do not fit, the answer lists every mismatch and gives the tool’s parameters. A server that says its tools changed is listed again at once.',
   },
   {
     icon: Brain,
@@ -126,6 +127,11 @@ const harness = [
     desc: 'max_turns (--max-turns, RUSTA_MAX_TURNS; default 100) caps a turn’s model round-trips. When it, or the repeated-call guard, stops a turn, the model gets one more step, with tools refused, to say what it completed, what is blocked and what comes next. The result carries a stop_reason. A command you stop with its turn answers with what it had printed by then.',
   },
   {
+    icon: Target,
+    title: 'Goals checked before they end',
+    desc: 'A goal keeps a long task going across turns until it is done, blocked or out of its budget. When the model marks it complete, the same model first checks the claim against the conversation, in one request the prompt cache mostly serves: changes made, and commands whose output shows they work. A plan or a promise is not enough, and the goal goes back to work with what is missing; after two refusals, the next claim is taken. goal_judge = false turns the check off.',
+  },
+  {
     icon: Network,
     title: 'Sub-agents and swarms',
     desc: 'agent delegates to a sub-agent, and agent_swarm runs many at once — only when you ask for delegation, and swarms only in swarm mode, which you turn on. Delegation nests one level unless max_subagent_depth raises it. Each sub-agent keeps an agent_id and its records, so one that stopped, failed or ran past its deadline can be resumed, and its result hands back its last message: the work it did not finish is not lost.',
@@ -133,7 +139,7 @@ const harness = [
   {
     icon: GitFork,
     title: 'Worktrees and checks',
-    desc: 'isolation: "worktree" runs a sub-agent in a git worktree of its own, a copy of the repository as it stands, uncommitted files included, so sub-agents writing at once do not step on each other. Its work comes back file by file when it finishes: a file changed on both sides is merged three ways, a conflict is marked in the file, and nothing is committed to your branches. check is a command its work must pass — your tests, a build — run through its own bash under your rules; a failing check sends it back with the output, up to twice.',
+    desc: 'isolation: "worktree" runs a sub-agent in a git worktree of its own, a copy of the repository as it stands, uncommitted files included, so sub-agents writing at once do not step on each other. Its work comes back file by file when it finishes: a file changed on both sides is merged three ways, a conflict is marked in the file, and nothing is committed to your branches. check is a command its work must pass — your tests, a build — run through its own bash under your rules; a failing check sends it back with the output, up to twice. rusta -w runs a whole session in a worktree of its own: a detached checkout, kept until rusta worktree remove.',
   },
   {
     icon: Boxes,
@@ -193,7 +199,7 @@ const harness = [
   {
     icon: Webhook,
     title: 'Hooks',
-    desc: 'Run your own commands on session, turn and tool events — PreToolUse, UserPromptSubmit and Stop can block. Hooks live in your own config only, and fail open, so a broken script never blocks work.',
+    desc: 'Run your own commands on session, turn and tool events — PreToolUse, UserPromptSubmit and Stop can block. A hook’s output can also give the model context, rewrite a call’s arguments before they are checked, or replace a call’s result. Hooks live in your own config only, and fail open, so a broken script never blocks work.',
   },
   {
     icon: Sparkles,
@@ -203,12 +209,12 @@ const harness = [
   {
     icon: Terminal,
     title: 'Headless, REPL and sessions',
-    desc: 'Headless (-p) for scripts and CI, with --stream-json events, and an interactive REPL; a terminal UI builds with --features tui. Sessions are JSONL records, yours alone on disk and written by one process at a time: --resume continues one, rusta fork copies one, and rusta export packs one into a ZIP archive.',
+    desc: 'Headless (-p) for scripts and CI, with --stream-json events, and an interactive REPL; a terminal UI builds with --features tui. Sessions are JSONL records, yours alone on disk and written by one process at a time. --resume continues the last conversation with the system prompt it was sent, so the prompt cache still serves it; rusta fork copies a session, and rusta export packs one into a ZIP archive.',
   },
   {
     icon: Coins,
     title: 'What a session costs',
-    desc: '/usage shows the session’s input and output tokens, its sub-agents’ included, how much the prompt cache served, and the cost — at DeepSeek’s published prices, peak hours included, at Z.AI’s pay-per-token GLM prices, or at the [prices] you configure for any other model. A prompt cache that keeps missing is reported once, so a request that pays full price again and again does not go unnoticed.',
+    desc: '/usage shows the session’s input and output tokens, its sub-agents’ included, how much the prompt cache served, and the cost — at DeepSeek’s published prices, peak hours included, at Z.AI’s pay-per-token GLM prices, or at the [prices] you configure for any other model. It then shows what the account has left: a Coding Plan’s usage windows, or the balance on DeepSeek and Kimi’s platform. A prompt cache that keeps missing is reported once, so a request that pays full price again and again does not go unnoticed.',
   },
 ]
 
@@ -424,9 +430,7 @@ const vendors: Vendor[] = [
           <>
             Models whose list marks dynamic tools — kimi-for-coding, the k ids and the platform’s K3
             series — take a tool loaded with {code('select_tools')} on a system message, so the
-            request’s tool list, and the cached prefix with it, stays unchanged. Kimi’s own{' '}
-            {code('$web_search')} built-in is offered too, and passed through as Kimi’s{' '}
-            {code('builtin_function')}.
+            request’s tool list, and the cached prefix with it, stays unchanged.
           </>
         ),
       },
@@ -457,12 +461,13 @@ const vendors: Vendor[] = [
         title: 'Kimi Code’s own services',
         body: (
           <>
-            With the same key: {code('/search')} and {code('/fetch')} back {code('web_search')},{' '}
-            {code('$web_search')} and {code('web_reader')} (the page comes back as Markdown; if the
-            fetch fails, Rusta fetches the page itself), {code('/tools')} writes session titles, and{' '}
-            {code('/files')} takes images and video by reference — uploaded once, referenced as{' '}
-            {code('ms://<id>')} afterwards, and uploaded again if Kimi no longer has it. A transient
-            402 “Unable to verify membership benefits” is retried, as Kimi documents.
+            With the same key: {code('/search')} and {code('/fetch')} back {code('web_search')} and{' '}
+            {code('web_reader')} (the page comes back as Markdown; if the fetch fails, Rusta fetches
+            the page itself), {code('/tools')} writes session titles, {code('/usages')} gives{' '}
+            {code('/usage')} the plan’s 5-hour and weekly windows, and {code('/files')} takes images
+            and video by reference — uploaded once, referenced as {code('ms://<id>')} afterwards, and
+            uploaded again if Kimi no longer has it. A transient 402 “Unable to verify membership
+            benefits” is retried, as Kimi documents.
           </>
         ),
       },
@@ -547,6 +552,7 @@ const vendors: Vendor[] = [
           ['glm-5.3 (pay-per-token default)', '1,048,576', '131,072', 'text', 'low / high / max (max); always thinks'],
           ['glm-5.3-flash', '1,048,576', '131,072', 'image, video', 'low / high / max (max); always thinks'],
           ['glm-5.3-flashx', '—', '—', 'image', 'the faster GLM-5.3-Flash, pay-per-token only'],
+          ['glm-5.3-flashx-legal', '—', '—', 'image', 'FlashX’s variant for legal work, pay-per-token only'],
         ],
         note: 'GLM’s vision line takes images: glm-5.4, glm-5.3-flash*, glm-5v-turbo, glm-4.6v* (128K) and glm-4.5v (64K). Every other GLM is text-only, and Z.AI refuses an image sent to one with error 1210. Z.AI documents no window or output for glm-5.4; Rusta gives it glm-5.3’s.',
       },
@@ -649,7 +655,8 @@ const vendors: Vendor[] = [
             {code('/model')} lists the two plan models. {code('rusta doctor')} checks the model
             against the Coding Plan — a warning for a routed or undocumented id, an error for a
             refused one — and the vision server’s key and platform; a 1311 error names the models
-            to use instead.
+            to use instead. {code('/usage')} shows how much of the plan’s windows is used — its
+            tokens over five hours and the week, and its MCP calls — a team seat’s included.
           </>
         ),
       },
@@ -686,13 +693,13 @@ const vendors: Vendor[] = [
         ),
       },
       {
-        title: 'Reasoning on the Coding Plan',
+        title: 'Reasoning kept on every endpoint',
         body: (
           <>
-            The Coding Plan endpoint — Rusta’s default GLM base URL — preserves reasoning by default;
-            the standard API endpoint does not. Leaving {code('thinking_keep')} unset lets the
-            endpoint’s default stand. A session title on GLM-5.3, which cannot turn thinking off, is
-            written at its lightest thinking.
+            Rusta keeps GLM’s reasoning across turns on every endpoint, as Z.AI recommends for
+            coding agents; the standard API endpoint would otherwise clear it for the models before
+            GLM-5.4. {code('thinking_keep = false')} turns it off. A session title on GLM-5.3, which
+            cannot turn thinking off, is written at its lightest thinking.
           </>
         ),
       },
@@ -835,9 +842,10 @@ ok     mcp servers: 5 connected (devscriptor, zai_web_search, zai_web_reader, za
         title: 'Reasoning echoed back',
         body: (
           <>
-            Earlier turns’ {code('reasoning_content')} is sent back in the history: DeepSeek rejects
-            a request that carries tools and drops it, with HTTP 400. No temperature is injected —
-            DeepSeek ignores it while thinking is on, every current model’s default.
+            Every earlier step’s {code('reasoning_content')} is sent back in the history, empty for a
+            step that had none: DeepSeek rejects a request that carries tools and lacks it, with HTTP
+            400. No temperature is injected — DeepSeek ignores it while thinking is on, every
+            current model’s default.
           </>
         ),
       },
@@ -894,8 +902,9 @@ ok     mcp servers: 5 connected (devscriptor, zai_web_search, zai_web_reader, za
           <>
             {code('rusta doctor')} proves the key with a {code('GET /models')} — no tokens spent —
             lists what each model can do, caches the catalogue, and shows the account’s balance per
-            currency, as an error when DeepSeek says the account cannot make requests. Session titles
-            are written by deepseek-flash with thinking off.
+            currency, as an error when DeepSeek says the account cannot make requests;{' '}
+            {code('/usage')} shows the balance too. Session titles are written by deepseek-flash
+            with thinking off.
           </>
         ),
       },
