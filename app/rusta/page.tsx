@@ -108,7 +108,7 @@ const harness = [
   {
     icon: Layers,
     title: 'Progressive tool disclosure',
-    desc: 'A large MCP server does not flood the tool table. A server with more than ten tools is deferred: announced by name and the first sentence or clause of its description, and loaded with select_tools when the model needs it — except the tools its preload list keeps in the table, which the model holds from the first request. deferred = true/false on a server, or default_deferred under [mcp], overrides the rule.',
+    desc: 'A large MCP server does not flood the tool table. A server with more than ten tools is deferred: announced by name and the first sentence or clause of its description, and loaded with select_tools when the model needs it — except the tools its preload list keeps in the table, which the model holds from the first request. deferred = true/false on a server, or default_deferred under [mcp], overrides the rule. A tool the model calls before loading it still runs; when its arguments do not fit, the answer lists every mismatch and gives the tool’s parameters.',
   },
   {
     icon: Brain,
