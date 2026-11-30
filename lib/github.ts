@@ -30,7 +30,7 @@ export const PRODUCTS: Record<ProductId, ProductSpec> = {
   rusta: {
     id: 'rusta',
     name: 'Rusta',
-    version: '1.2.0',
+    version: '1.3.0',
     binary: 'rusta',
     repo: 'vladimirpesic/rusta',
   },
