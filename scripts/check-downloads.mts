@@ -10,6 +10,10 @@
  * in lib/github.ts is not bumped, or is bumped before the release is published —
  * leaving download buttons pointing at a file that does not exist.
  *
+ * A link that fails transiently — 429, a 5xx, a timeout, a dropped connection —
+ * is tried again before it counts as broken: GitHub's own pages answer 503 now
+ * and then, and that says nothing about the link.
+ *
  * Run:  npm run check:downloads
  * Skip: SKIP_DOWNLOAD_CHECK=1  (offline / emergency deploys)
  */
@@ -20,6 +24,12 @@ import { BENCHMARK_ARCHIVE } from '../lib/benchmarks.ts'
 import { supportNav } from '../lib/support.ts'
 
 const TIMEOUT_MS = 15_000
+
+/** The waits before each retry of a link that failed transiently. */
+const RETRY_DELAYS_MS = [2_000, 5_000, 10_000]
+
+/** The longest Retry-After the check waits for. */
+const MAX_RETRY_AFTER_MS = 30_000
 
 /**
  * The products' Cargo.toml in sibling checkouts, for an early version-drift
@@ -37,21 +47,60 @@ interface Result {
   name: string
   status: number | string
   ok: boolean
+  /** Whether the failure says the server could not answer now, not that the link is broken. */
+  transient?: boolean
+  /** How long the server asked to wait before the next try (Retry-After). */
+  retryAfterMs?: number
+  /** The requests it took. */
+  attempts?: number
+}
+
+/** A status that says the server could not answer now: too many requests, or a server error. */
+function isTransient(status: number): boolean {
+  return status === 429 || status >= 500
+}
+
+/** The wait a response asks for in seconds (Retry-After), up to MAX_RETRY_AFTER_MS. */
+function retryAfter(res: Response): number | undefined {
+  const seconds = Number(res.headers.get('retry-after') ?? Number.NaN)
+  return seconds > 0 ? Math.min(seconds * 1000, MAX_RETRY_AFTER_MS) : undefined
+}
+
+/** `check`, made again after each of RETRY_DELAYS_MS while it fails transiently. */
+async function withRetries(check: () => Promise<Result>): Promise<Result> {
+  let result = await check()
+  let attempts = 1
+  for (const delay of RETRY_DELAYS_MS) {
+    if (result.ok || !result.transient) break
+    await new Promise((resolve) => setTimeout(resolve, result.retryAfterMs ?? delay))
+    result = await check()
+    attempts++
+  }
+  return { ...result, attempts }
 }
 
 /** A HEAD request, following redirects (GitHub sends release files elsewhere). */
-async function head(url: string, name = url.split('/').pop() ?? url): Promise<Result> {
-  try {
-    const res = await fetch(url, {
-      method: 'HEAD',
-      redirect: 'follow',
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    })
-    return { url, name, status: res.status, ok: res.ok }
-  } catch (err) {
-    const reason = err instanceof Error ? err.name : 'ERROR'
-    return { url, name, status: reason, ok: false }
-  }
+function head(url: string, name = url.split('/').pop() ?? url): Promise<Result> {
+  return withRetries(async () => {
+    try {
+      const res = await fetch(url, {
+        method: 'HEAD',
+        redirect: 'follow',
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      })
+      return {
+        url,
+        name,
+        status: res.status,
+        ok: res.ok,
+        transient: isTransient(res.status),
+        retryAfterMs: retryAfter(res),
+      }
+    } catch (err) {
+      const reason = err instanceof Error ? err.name : 'ERROR'
+      return { url, name, status: reason, ok: false, transient: true }
+    }
+  })
 }
 
 /**
@@ -63,24 +112,28 @@ async function head(url: string, name = url.split('/').pop() ?? url): Promise<Re
  * still offered. So the assertion is "resolved onto a checkout page", not
  * merely "responded 200".
  */
-async function checkout(link: { label: string; href: string }): Promise<Result> {
-  try {
-    const res = await fetch(link.href, {
-      method: 'GET',
-      redirect: 'follow',
-      signal: AbortSignal.timeout(TIMEOUT_MS),
-    })
-    const reachedCheckout = res.ok && new URL(res.url).pathname.startsWith('/checkout/')
-    return {
-      url: link.href,
-      name: link.label,
-      status: reachedCheckout ? res.status : `${res.status} → ${res.url}`,
-      ok: reachedCheckout,
+function checkout(link: { label: string; href: string }): Promise<Result> {
+  return withRetries(async () => {
+    try {
+      const res = await fetch(link.href, {
+        method: 'GET',
+        redirect: 'follow',
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      })
+      const reachedCheckout = res.ok && new URL(res.url).pathname.startsWith('/checkout/')
+      return {
+        url: link.href,
+        name: link.label,
+        status: reachedCheckout ? res.status : `${res.status} → ${res.url}`,
+        ok: reachedCheckout,
+        transient: isTransient(res.status),
+        retryAfterMs: retryAfter(res),
+      }
+    } catch (err) {
+      const reason = err instanceof Error ? err.name : 'ERROR'
+      return { url: link.href, name: link.label, status: reason, ok: false, transient: true }
     }
-  } catch (err) {
-    const reason = err instanceof Error ? err.name : 'ERROR'
-    return { url: link.href, name: link.label, status: reason, ok: false }
-  }
+  })
 }
 
 /** Warn if the site's pinned version has drifted from the crate's Cargo.toml. */
@@ -101,14 +154,15 @@ function checkVersionDrift(product: ProductId): string | null {
   return `${PRODUCTS[product].name}: site pins ${siteVersion}, but Cargo.toml says ${crateVersion}`
 }
 
-/** Print each result; returns how many failed. */
+/** Print each result, with its tries when it took more than one; returns how many failed. */
 function report(results: Result[]): number {
   let failed = 0
   for (const r of results) {
+    const tries = (r.attempts ?? 1) > 1 ? `  (${r.attempts} tries)` : ''
     if (r.ok) {
-      console.log(`    ✅ ${r.status}  ${r.name}`)
+      console.log(`    ✅ ${r.status}  ${r.name}${tries}`)
     } else {
-      console.log(`    ❌ ${r.status}  ${r.name}`)
+      console.log(`    ❌ ${r.status}  ${r.name}${tries}`)
       console.log(`           ${r.url}`)
       failed++
     }
