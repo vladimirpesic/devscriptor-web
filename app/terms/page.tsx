@@ -297,7 +297,7 @@ export default function LicensePage() {
                 ))}
               </div>
               <p className="mt-3 text-xs text-slate-400">
-                Payments are handled by Polar, the merchant of record.
+                Payments go through GitHub Sponsors, under GitHub&rsquo;s terms.
               </p>
             </div>
 
@@ -309,8 +309,8 @@ export default function LicensePage() {
               </h2>
               <p className="text-slate-400">
                 devscriptor.com is a static site: it sets no cookies and runs no analytics or
-                trackers, and its fonts are served from the site itself. The download buttons lead
-                to GitHub, and the support links to Polar, each under its own privacy policy. What
+                trackers, and its fonts are served from the site itself. The download buttons and
+                the support links lead to GitHub, under its own privacy policy. What
                 the tools themselves send over the network is on{' '}
                 <a href="/security/" className="text-cyan-400 underline-offset-4 underline">
                   Security &amp; Privacy

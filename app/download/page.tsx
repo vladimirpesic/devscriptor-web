@@ -453,7 +453,7 @@ cargo build --release -p rusta-cli --features tui   # with the terminal UI`}</co
                 ))}
               </div>
               <p className="mt-4 text-xs text-slate-400">
-                Handled by Polar, the merchant of record. Nothing about your code is involved.
+                Through GitHub Sponsors, with a GitHub account. Nothing about your code is involved.
               </p>
             </div>
           </div>

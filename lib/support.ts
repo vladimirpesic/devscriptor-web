@@ -1,6 +1,6 @@
-// Voluntary support via Polar (merchant of record): pay-what-you-want products
-// that grant nothing. These are persistent Polar Checkout Links: each visit
-// mints a fresh checkout session.
+// Voluntary support through GitHub Sponsors, once or monthly, in any amount; it
+// grants nothing. Both links open the same Sponsors page, on its one-time or its
+// monthly option.
 //
 // External URLs, so callers open them in a new tab with rel="noopener". The
 // deploy check (scripts/check-downloads.mts) probes them too, so a dead link
@@ -10,7 +10,14 @@
 
 import type { NavItem } from './navigation'
 
+/**
+ * The GitHub Sponsors page. GitHub serves it once the Sponsors profile is
+ * published; before that, and after it is unpublished, the address redirects
+ * to the account's profile.
+ */
+export const SPONSORS_URL = 'https://github.com/sponsors/vladimirpesic'
+
 export const supportNav: NavItem[] = [
-  { label: 'One-time tip', href: 'https://buy.polar.sh/polar_cl_uXJA15YLbcpMnGEV5LLGNsgsAwdUuWcLSHSU51KvT9v' },
-  { label: 'Monthly support', href: 'https://buy.polar.sh/polar_cl_q3yWflpRMBn9l8IJHXi2YwqZZQeZKw2zUa4ZY3ZD49B' },
+  { label: 'One-time tip', href: `${SPONSORS_URL}?frequency=one-time` },
+  { label: 'Monthly support', href: `${SPONSORS_URL}?frequency=recurring` },
 ]

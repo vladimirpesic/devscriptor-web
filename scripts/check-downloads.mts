@@ -104,15 +104,15 @@ function head(url: string, name = url.split('/').pop() ?? url): Promise<Result> 
 }
 
 /**
- * Validate a Polar Checkout Link.
+ * Validate a GitHub Sponsors link.
  *
- * A HEAD request is useless here: a live *and* a deactivated link both return
- * 200, because Polar 302s an invalid link to its marketing homepage. Only a GET
- * that follows redirects to a `/checkout/<session>` URL proves the product is
- * still offered. So the assertion is "resolved onto a checkout page", not
- * merely "responded 200".
+ * A HEAD or a status alone proves nothing here: while the Sponsors profile is
+ * not published, github.com/sponsors/<account> redirects to the account's
+ * profile, which answers 200. Only a GET that follows redirects and stays on
+ * the Sponsors page proves sponsoring is open. So the assertion is "resolved
+ * onto the Sponsors page", not merely "responded 200".
  */
-function checkout(link: { label: string; href: string }): Promise<Result> {
+function sponsors(link: { label: string; href: string }): Promise<Result> {
   return withRetries(async () => {
     try {
       const res = await fetch(link.href, {
@@ -120,12 +120,12 @@ function checkout(link: { label: string; href: string }): Promise<Result> {
         redirect: 'follow',
         signal: AbortSignal.timeout(TIMEOUT_MS),
       })
-      const reachedCheckout = res.ok && new URL(res.url).pathname.startsWith('/checkout/')
+      const onSponsorsPage = res.ok && new URL(res.url).pathname === new URL(link.href).pathname
       return {
         url: link.href,
         name: link.label,
-        status: reachedCheckout ? res.status : `${res.status} → ${res.url}`,
-        ok: reachedCheckout,
+        status: onSponsorsPage ? res.status : `${res.status} → ${res.url}`,
+        ok: onSponsorsPage,
         transient: isTransient(res.status),
         retryAfterMs: retryAfter(res),
       }
@@ -218,10 +218,10 @@ async function main() {
   failed += report(data)
   console.log()
 
-  // Polar Checkout Links of the optional support. Same gate: a broken one
-  // blocks deploy.
-  console.log('  Support links (Polar)')
-  const support = await Promise.all(supportNav.map(checkout))
+  // The GitHub Sponsors links of the optional support. Same gate: a broken
+  // one blocks deploy.
+  console.log('  Support links (GitHub Sponsors)')
+  const support = await Promise.all(supportNav.map(sponsors))
   failed += report(support)
   console.log()
 
@@ -229,7 +229,7 @@ async function main() {
     console.error(`  ❌ ${failed} link(s) are broken. Refusing to deploy.`)
     console.error(`     Downloads: fix the version in lib/github.ts or publish the release.`)
     console.error(`     Benchmark: upload the archives named in lib/benchmarks.ts to their releases.`)
-    console.error(`     Support:   confirm the Polar product is still published.\n`)
+    console.error(`     Support:   publish the GitHub Sponsors profile, so its page no longer redirects.\n`)
     process.exit(1)
   }
 

@@ -59,7 +59,7 @@ export function Footer() {
             </div>
           ))}
 
-          {/* Support — voluntary tips, external (Polar). They grant nothing: both
+          {/* Support — voluntary, through GitHub Sponsors. It grants nothing: both
               tools are open source either way. */}
           <div>
             <h4 className="text-white font-semibold mb-4 flex items-center gap-1.5">
@@ -80,7 +80,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-slate-450">Optional. Unlocks nothing.</p>
+            <p className="mt-3 text-xs text-slate-450">Optional, through GitHub Sponsors. Unlocks nothing.</p>
           </div>
         </div>
 

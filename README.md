@@ -37,7 +37,7 @@ be indexed, and only then.
   download link, checksum link and install command derives from it.
 - `lib/licensing.ts`: the license, as every page states it.
 - `lib/navigation.ts`: the header and footer links.
-- `lib/support.ts`: the optional support links.
+- `lib/support.ts`: the optional support links, to GitHub Sponsors.
 - `lib/benchmarks.ts`: every figure on the benchmarks page, and the archives of
   patches, predictions, reports and trajectories behind them.
 
@@ -57,7 +57,7 @@ repository's `deepswe` and `swe-bench-multilingual` releases, named in
 `lib/benchmarks.ts`; `check:downloads` fails while any of them is missing.
 
 Old addresses keep working: `/juggler/` leads to `/rusta/`, `/commercial-license/`
-to `/terms/`, and `/license-confirmed/` to `/thank-you/`.
+to `/terms/`, and `/license-confirmed/` and `/thank-you/` to the home page.
 
 ## License
 
