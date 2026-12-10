@@ -266,12 +266,6 @@ export const DEEPSWE_LEADERBOARD: { url: string; agent: string; dated: string; m
   ],
 }
 
-/** The independent tracker of every published DeepSWE score, official or not. */
-export const DEEPSWE_TRACKER = {
-  url: 'https://www.deepswe.dev/',
-  host: 'deepswe.dev',
-}
-
 const DEEPSWE_RELEASE = 'https://github.com/vladimirpesic/devscriptor-web/releases/download/deepswe'
 
 /** Every patch, grade and trajectory behind the DeepSWE figures. */

@@ -6,17 +6,14 @@ import {
   DEEPSWE_ARCHIVE,
   DEEPSWE_LANGUAGES,
   DEEPSWE_LEADERBOARD,
-  DEEPSWE_TRACKER,
 } from '@/lib/benchmarks'
 import {
-  ArrowUpRight,
   BarChart3,
   Bot,
   Download,
   FileArchive,
   FlaskConical,
   ListChecks,
-  ListOrdered,
   Lock,
   Puzzle,
   Scale,
@@ -29,7 +26,7 @@ const TONE = { text: 'text-emerald-300', border: 'border-emerald-500/20', bg: 'b
 
 const SCORE = pct(DEEPSWE.solved, DEEPSWE.tasks)
 
-/** The sentence that states the result: the independent tracker quotes it. */
+/** The sentence that states the result. */
 export const DEEPSWE_RESULT = `Rusta with Devscriptor and ${DEEPSWE.model.name} at reasoning effort ${DEEPSWE.effort} solved ${DEEPSWE.solved} of the ${DEEPSWE.tasks} tasks (${SCORE}), one attempt per task.`
 
 const GRADE_AGAIN = `base=${DEEPSWE_ARCHIVE.url.slice(0, DEEPSWE_ARCHIVE.url.lastIndexOf('/'))}
@@ -175,48 +172,25 @@ export function DeepSweResults() {
             </SectionHeading>
 
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
-              <div className="space-y-6">
-                <Card className="border-slate-800 bg-slate-900/50">
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-base text-white">Rusta + Devscriptor</CardTitle>
-                    <p className="text-sm text-slate-400">{DEEPSWE.runDates} · one attempt per task</p>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="mb-1 flex justify-between gap-4 text-sm">
-                      <span className={TONE.text}>
-                        {DEEPSWE.model.name}
-                        <span className="ml-2 text-xs text-slate-400">{DEEPSWE.effort}</span>
-                      </span>
-                      <span className="font-semibold text-white">{SCORE}</span>
-                    </div>
-                    <Bar value={(100 * DEEPSWE.solved) / DEEPSWE.tasks} className={TONE.bar} />
-                    <p className="mt-2 text-xs text-slate-400">
-                      95% interval {share(DEEPSWE.interval[0])} – {share(DEEPSWE.interval[1])}
-                    </p>
-                  </CardContent>
-                </Card>
-
-                <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-6">
-                  <h3 className="mb-3 flex items-center gap-2 font-semibold text-cyan-300">
-                    <ListOrdered className="h-4 w-4" />
-                    Every published DeepSWE score
-                  </h3>
-                  <p className="mb-5 text-sm leading-relaxed text-slate-400">
-                    The independent DeepSWE tracker gathers the official board, the labs’ own
-                    reports and outside runs with other agents in one place, each score linked to
-                    the page that published it.
+              <Card className="border-slate-800 bg-slate-900/50">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base text-white">Rusta + Devscriptor</CardTitle>
+                  <p className="text-sm text-slate-400">{DEEPSWE.runDates} · one attempt per task</p>
+                </CardHeader>
+                <CardContent>
+                  <div className="mb-1 flex justify-between gap-4 text-sm">
+                    <span className={TONE.text}>
+                      {DEEPSWE.model.name}
+                      <span className="ml-2 text-xs text-slate-400">{DEEPSWE.effort}</span>
+                    </span>
+                    <span className="font-semibold text-white">{SCORE}</span>
+                  </div>
+                  <Bar value={(100 * DEEPSWE.solved) / DEEPSWE.tasks} className={TONE.bar} />
+                  <p className="mt-2 text-xs text-slate-400">
+                    95% interval {share(DEEPSWE.interval[0])} – {share(DEEPSWE.interval[1])}
                   </p>
-                  <a
-                    href={DEEPSWE_TRACKER.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-5 py-2.5 font-medium text-cyan-300 transition-colors hover:bg-cyan-500/20"
-                  >
-                    {DEEPSWE_TRACKER.host}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
 
               <Card className="border-slate-800 bg-slate-900/50">
                 <CardHeader className="pb-3">
