@@ -5,13 +5,14 @@ import { BackToTop } from '@/components/back-to-top'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { HelpCircle, Mail, Sparkles } from 'lucide-react'
-import { MODEL_RESULTS, MULTILINGUAL } from '@/lib/benchmarks'
+import { DEEPSWE, MODEL_RESULTS, MULTILINGUAL } from '@/lib/benchmarks'
 
 // Each model's score, best first: "81.3% with DeepSeek V4.1-Flash, …".
 const SCORES = [...MODEL_RESULTS]
   .sort((a, b) => b.resolved - a.resolved)
   .map((m) => `${((100 * m.resolved) / m.tasks).toFixed(1)}% with ${m.name}`)
 const SCORE_LIST = `${SCORES.slice(0, -1).join(', ')} and ${SCORES[SCORES.length - 1]}`
+const DEEPSWE_SCORE = `${((100 * DEEPSWE.solved) / DEEPSWE.tasks).toFixed(1)}%`
 
 export const metadata: Metadata = {
   title: 'FAQ - Devscriptor',
@@ -85,8 +86,8 @@ const faqs = [
     category: 'Rusta',
   },
   {
-    question: 'How do Rusta and Devscriptor score on SWE-bench?',
-    answer: `Rusta with Devscriptor resolved ${SCORE_LIST} on SWE-bench Multilingual, each at reasoning effort ${MULTILINGUAL.effort}: all ${MULTILINGUAL.tasks} of its tasks, real GitHub issues from ${MULTILINGUAL.repositories} repositories in ${MULTILINGUAL.languages} languages, one attempt each, scored by the official SWE-bench harness. The benchmarks page has the results by model and language, and an archive of every prediction, report and trajectory.`,
+    question: 'How do Rusta and Devscriptor score on benchmarks?',
+    answer: `Rusta with Devscriptor solved ${DEEPSWE_SCORE} of DeepSWE ${DEEPSWE.version} with ${DEEPSWE.model.name} at reasoning effort ${DEEPSWE.effort}: all ${DEEPSWE.tasks} of its long-horizon tasks, most of them new features in real open-source projects, one attempt each, graded by DeepSWE’s own verifiers. On SWE-bench Multilingual it resolved ${SCORE_LIST}, each at reasoning effort ${MULTILINGUAL.effort}: all ${MULTILINGUAL.tasks} of its tasks, real GitHub issues from ${MULTILINGUAL.repositories} repositories in ${MULTILINGUAL.languages} languages, one attempt each, scored by the official SWE-bench harness. The benchmarks page has the results, the official leaderboards beside them, and an archive of every run.`,
     category: 'Rusta',
   },
   {

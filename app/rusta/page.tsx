@@ -1863,11 +1863,12 @@ cargo build --release -p rusta-cli --features tui   # with the terminal UI`}</co
             <h2 className="mb-4 text-3xl font-bold text-white">Better together</h2>
             <p className="mb-8 text-slate-400">
               Rusta drives the model. Devscriptor gives it a map of your codebase. Install both and
-              the agent starts with 76 code-intelligence tools within reach. Together they resolved
-              75–81% of SWE-bench Multilingual with Kimi, GLM and DeepSeek models at reasoning
-              effort max, one attempt per task;{' '}
+              the agent starts with 76 code-intelligence tools within reach. Together they solved
+              75.2% of DeepSWE’s long-horizon tasks with Kimi K3.1 Pro, and resolved 75–81% of
+              SWE-bench Multilingual with Kimi, GLM and DeepSeek models, at reasoning effort max
+              and one attempt per task;{' '}
               <a href="/benchmarks/" className="text-cyan-400 underline underline-offset-4 hover:text-cyan-300">
-                the benchmark page
+                the benchmarks page
               </a>{' '}
               has the results.
             </p>
@@ -1891,7 +1892,7 @@ cargo build --release -p rusta-cli --features tui   # with the terminal UI`}</co
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-6 py-3 font-medium text-white transition-colors hover:bg-slate-700"
               >
                 <Trophy className="h-4 w-4" />
-                See the Benchmark
+                See the Benchmarks
               </a>
             </div>
           </div>

@@ -20,7 +20,7 @@
 
 import { readFileSync, existsSync } from 'node:fs'
 import { PRODUCTS, getReleaseInfo, licenseUrl, repoUrl, type ProductId } from '../lib/github.ts'
-import { BENCHMARK_ARCHIVE } from '../lib/benchmarks.ts'
+import { BENCHMARK_ARCHIVE, DEEPSWE_ARCHIVE } from '../lib/benchmarks.ts'
 import { supportNav } from '../lib/support.ts'
 
 const TIMEOUT_MS = 15_000
@@ -206,9 +206,11 @@ async function main() {
     console.log()
   }
 
-  // The archive the benchmarks page offers, and its checksum.
+  // The archives the benchmarks page offers, and their checksums.
   console.log('  Benchmark data')
   const data = await Promise.all([
+    head(DEEPSWE_ARCHIVE.url),
+    head(DEEPSWE_ARCHIVE.sha256Url),
     head(BENCHMARK_ARCHIVE.url),
     head(BENCHMARK_ARCHIVE.sha256Url),
   ])
@@ -226,7 +228,7 @@ async function main() {
   if (failed > 0) {
     console.error(`  ❌ ${failed} link(s) are broken. Refusing to deploy.`)
     console.error(`     Downloads: fix the version in lib/github.ts or publish the release.`)
-    console.error(`     Benchmark: upload the archive named in lib/benchmarks.ts to its release.`)
+    console.error(`     Benchmark: upload the archives named in lib/benchmarks.ts to their releases.`)
     console.error(`     Support:   confirm the Polar product is still published.\n`)
     process.exit(1)
   }

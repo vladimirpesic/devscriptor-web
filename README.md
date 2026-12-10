@@ -38,8 +38,8 @@ be indexed, and only then.
 - `lib/licensing.ts`: the license, as every page states it.
 - `lib/navigation.ts`: the header and footer links.
 - `lib/support.ts`: the optional support links.
-- `lib/benchmarks.ts`: every figure on the benchmarks page, and the archive of
-  predictions, reports and trajectories behind them.
+- `lib/benchmarks.ts`: every figure on the benchmarks page, and the archives of
+  patches, predictions, reports and trajectories behind them.
 
 ## Publishing
 
@@ -52,9 +52,9 @@ After a product's release is published on GitHub, set its version in
 version is missing, and warns when a sibling checkout's `Cargo.toml` holds
 another version.
 
-The benchmarks page's archive and its `.sha256` are files of this repository's
-`swe-bench-multilingual` release, named in `lib/benchmarks.ts`;
-`check:downloads` fails while either is missing.
+The benchmarks page's archives and their `.sha256` files belong to this
+repository's `deepswe` and `swe-bench-multilingual` releases, named in
+`lib/benchmarks.ts`; `check:downloads` fails while any of them is missing.
 
 Old addresses keep working: `/juggler/` leads to `/rusta/`, `/commercial-license/`
 to `/terms/`, and `/license-confirmed/` to `/thank-you/`.

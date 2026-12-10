@@ -1,6 +1,6 @@
-// SWE-bench Multilingual results of Rusta with Devscriptor: every figure the
-// benchmarks page shows. They are computed from the runs' records and the
-// harness's reports, which BENCHMARK_ARCHIVE holds in full.
+// Every figure the benchmarks page shows: Rusta with Devscriptor on DeepSWE and
+// on SWE-bench Multilingual. They are computed from the runs' records and the
+// graders' reports, which DEEPSWE_ARCHIVE and BENCHMARK_ARCHIVE hold in full.
 
 export type BenchmarkModelId = 'deepseek' | 'glm' | 'kimi'
 
@@ -187,4 +187,97 @@ export const BENCHMARK_ARCHIVE = {
   url: `${RESULTS_RELEASE}/rusta-devscriptor-swe-bench-multilingual.tar.gz`,
   sha256Url: `${RESULTS_RELEASE}/rusta-devscriptor-swe-bench-multilingual.tar.gz.sha256`,
   sizeMb: 64,
+}
+
+// ─── DeepSWE ───────────────────────────────────────────────────────────────
+
+/** The DeepSWE run: Rusta with Devscriptor and Kimi K3.1 Pro on every task, once. */
+export const DEEPSWE = {
+  name: 'DeepSWE',
+  version: 'v1.1',
+  by: 'Datacurve',
+  url: 'https://deepswe.datacurve.ai/',
+  repoUrl: 'https://github.com/datacurve-ai/deep-swe',
+  commit: '0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea',
+  tasks: 113,
+  repositories: 92,
+  languages: ['TypeScript', 'Go', 'Python', 'JavaScript', 'Rust'],
+  /** The reference solutions' mean size: lines added, and files changed. */
+  solution: { lines: 668, files: 7 },
+  runDates: '2–9 December 2026',
+  rusta: '1.3.0',
+  devscriptor: '1.1.0',
+  pier: '0.3.1',
+  model: { name: 'Kimi K3.1 Pro', vendor: 'Moonshot AI', modelId: 'k3.1-pro' },
+  effort: 'max',
+  solved: 85,
+  /** The 95 % Wilson interval of the share solved. */
+  interval: [0.6652, 0.8226] as [number, number],
+  /** Time the agent worked on a task. */
+  minutes: { median: 29.8, mean: 33.2, longest: 91 },
+  maxTurns: 1000,
+  /** Rusta's own limit on a task, before the runner's three hours. */
+  timeLimitMinutes: 175,
+}
+
+/** Tasks solved by the task's language, as DeepSWE labels it. */
+export const DEEPSWE_LANGUAGES: { language: string; tasks: number; solved: number }[] = [
+  { language: 'TypeScript', tasks: 35, solved: 27 },
+  { language: 'Go', tasks: 34, solved: 26 },
+  { language: 'Python', tasks: 34, solved: 25 },
+  { language: 'JavaScript', tasks: 5, solved: 3 },
+  { language: 'Rust', tasks: 5, solved: 4 },
+]
+
+export interface DeepSweEntry {
+  name: string
+  effort: string
+  org: string
+  /** Percent of the tasks solved (pass@1). */
+  resolved: number
+  /** The ± the board gives. */
+  margin: number
+}
+
+/**
+ * The official leaderboard's models at 63 % or more, each at its best effort,
+ * as the board showed them on 10 December 2026 (21 models in all). Every one
+ * runs in mini-swe-agent.
+ */
+export const DEEPSWE_LEADERBOARD: { url: string; agent: string; dated: string; models: number; entries: DeepSweEntry[] } = {
+  url: 'https://deepswe.datacurve.ai/',
+  agent: 'mini-swe-agent',
+  dated: 'September 2026',
+  models: 21,
+  entries: [
+    { name: 'GPT-6 Astra', effort: 'xhigh', org: 'OpenAI', resolved: 74, margin: 3 },
+    { name: 'Gemini 3.8 Flash', effort: 'high', org: 'Google', resolved: 74, margin: 1 },
+    { name: 'Claude Opus 5', effort: 'max', org: 'Anthropic', resolved: 74, margin: 4 },
+    { name: 'GPT-5.6 Sol', effort: 'max', org: 'OpenAI', resolved: 73, margin: 3 },
+    { name: 'Claude Fable 5', effort: 'xhigh', org: 'Anthropic', resolved: 70, margin: 3 },
+    { name: 'GLM-5.3', effort: 'max', org: 'Z.AI', resolved: 69, margin: 3 },
+    { name: 'Kimi K3', effort: 'max', org: 'Moonshot AI', resolved: 69, margin: 5 },
+    { name: 'Grok 4.6', effort: 'medium', org: 'xAI', resolved: 67, margin: 2 },
+    { name: 'GPT-5.6 Luna', effort: 'max', org: 'OpenAI', resolved: 67, margin: 4 },
+    { name: 'GPT-5.5', effort: 'xhigh', org: 'OpenAI', resolved: 67, margin: 6 },
+    { name: 'Gemini 3.7 Flash', effort: 'medium', org: 'Google', resolved: 65, margin: 3 },
+    { name: 'GLM-5.3-Flash', effort: 'max', org: 'Z.AI', resolved: 63, margin: 4 },
+    { name: 'DeepSeek V4 Pro', effort: 'max', org: 'DeepSeek', resolved: 63, margin: 6 },
+  ],
+}
+
+/** The independent tracker of every published DeepSWE score, official or not. */
+export const DEEPSWE_TRACKER = {
+  url: 'https://www.deepswe.dev/',
+  host: 'deepswe.dev',
+}
+
+const DEEPSWE_RELEASE = 'https://github.com/vladimirpesic/devscriptor-web/releases/download/deepswe'
+
+/** Every patch, grade and trajectory behind the DeepSWE figures. */
+export const DEEPSWE_ARCHIVE = {
+  name: 'rusta-devscriptor-deepswe.tar.gz',
+  url: `${DEEPSWE_RELEASE}/rusta-devscriptor-deepswe.tar.gz`,
+  sha256Url: `${DEEPSWE_RELEASE}/rusta-devscriptor-deepswe.tar.gz.sha256`,
+  sizeMb: 72,
 }
