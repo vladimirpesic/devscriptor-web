@@ -5,7 +5,8 @@
  * - passes axe's WCAG 2.2 A and AA rules: as it loads, with each tab of its
  *   tab lists selected in turn (an inactive panel is hidden, and axe checks
  *   only what is shown) and, at the phone's width, with the navigation menu
- *   open;
+ *   open; each time with what fades in shown in full;
+ * - if it has moved, leads to its new address (checked as a page of its own);
  * - runs within its Content Security Policy, and logs no error;
  * - is in the sitemap if it may be indexed, and only then.
  *
@@ -89,6 +90,12 @@ function noindex(route: string): boolean {
   return /<meta name="robots" content="[^"]*noindex/.test(html)
 }
 
+/** Where the built page at `route` sends the browser, if it has moved. */
+function movedTo(route: string): string | undefined {
+  const html = readFileSync(join(DIST, route, 'index.html'), 'utf8')
+  return /<meta http-equiv="refresh" content="0; url=([^"]+)"/.exec(html)?.[1]
+}
+
 interface Finding {
   where: string
   rule: string
@@ -115,9 +122,54 @@ async function check(page: Page, where: string, include?: string): Promise<Findi
   }))
 }
 
-/** The checks of one page: as loaded, each tab selected, the menu open. */
-async function checkPage(page: Page, url: string, where: string, findings: Finding[]) {
+/**
+ * The page as it settles: scrolled through, so that what fades in on coming
+ * into view has come in, and with its entrance animations finished. Checked
+ * half-faded, text would be fainter than it ever stays, and axe skips what is
+ * still transparent.
+ */
+async function settle(page: Page) {
+  const settled = await page.evaluate(async () => {
+    const frame = () => new Promise((done) => requestAnimationFrame(done))
+    const animating = () =>
+      document
+        .getAnimations()
+        .some((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations !== Infinity)
+    const step = window.innerHeight / 2
+    for (let top = 0; top < document.documentElement.scrollHeight; top += step) {
+      window.scrollTo({ top, behavior: 'instant' })
+      await frame()
+      await frame()
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    // Quiet for ten frames in a row: a staggered animation may start a
+    // little after the one before it ends.
+    const deadline = performance.now() + 10_000
+    for (let quiet = 0; quiet < 10; ) {
+      if (performance.now() > deadline) return false
+      await frame()
+      quiet = animating() ? 0 : quiet + 1
+    }
+    return true
+  })
+  if (!settled) throw new Error('Animations still running after 10 s')
+}
+
+/**
+ * The checks of one page: as loaded, each tab selected, the menu open. A page
+ * that has moved is checked only for leading to its new address.
+ */
+async function checkPage(page: Page, url: string, where: string, findings: Finding[], moved?: string) {
   await page.goto(url, { waitUntil: 'networkidle' })
+  if (moved) {
+    const target = new URL(moved, url)
+    await page.waitForURL(target.href, { timeout: 5000 })
+    if (!existsSync(join(DIST, target.pathname, 'index.html'))) {
+      throw new Error(`It has moved to ${moved}, which is not a page of the site`)
+    }
+    return
+  }
+  await settle(page)
   findings.push(...(await check(page, where)))
 
   // Each tab of each tab list selected in turn.
@@ -127,6 +179,7 @@ async function checkPage(page: Page, url: string, where: string, findings: Findi
     if ((await tab.getAttribute('aria-selected')) === 'true') continue
     const name = (await tab.innerText()).trim().replace(/\s+/g, ' ')
     await tab.click({ timeout: 5000 })
+    await settle(page)
     const panel = await tab.getAttribute('aria-controls')
     findings.push(...(await check(page, `${where} tab "${name}"`, panel ? idSelector(panel) : undefined)))
   }
@@ -180,7 +233,7 @@ async function main() {
       for (const route of pages(DIST)) {
         where = `${route} (${size.name})`
         try {
-          await checkPage(page, origin + route, where, findings)
+          await checkPage(page, origin + route, where, findings, movedTo(route))
         } catch (error) {
           // A page that does not come to life (its scripts refused, say)
           // cannot be clicked through: that is a finding, not the end.
