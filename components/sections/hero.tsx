@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { buttonClass } from '@/components/ui/button'
 import {
+  Feather,
   Terminal,
   Database,
   Sparkles,
@@ -87,6 +88,27 @@ export function Hero() {
             for any AI coding agent — analysed on your machine, open source.
           </motion.p>
 
+          {/* The tools stay light on the context */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="mx-auto mb-10 flex max-w-3xl items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-left"
+          >
+            <Feather aria-hidden="true" className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-400" />
+            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+              <span className="font-semibold text-emerald-300">
+                76 tools, without crowding the context window.
+              </span>{' '}
+              Rusta keeps the 6 it uses most in the model&apos;s tool table and lists the other 70
+              in a line each, loading one only when a task needs it: about a fifth of the room all
+              76 definitions would take.{' '}
+              <a href="/rusta/#devscriptor" className="whitespace-nowrap text-blue-400 hover:text-blue-300">
+                How it works
+              </a>
+            </p>
+          </motion.div>
+
           {/* Key highlights - 4 main features */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -97,7 +119,7 @@ export function Hero() {
             <div className="flex flex-col items-center gap-2 p-4 rounded-xl bg-slate-900/50 border border-slate-800">
               <Zap className="w-6 h-6 text-yellow-400" />
               <span className="text-white font-semibold">76 MCP Tools</span>
-              <span className="text-xs text-slate-400 text-center">33 Core + 38 LSP + 5 Arch</span>
+              <span className="text-xs text-slate-400 text-center">In Rusta: 6 loaded, 70 on demand</span>
             </div>
             <div className="flex flex-col items-center gap-2 p-4 rounded-xl bg-slate-900/50 border border-slate-800">
               <Layers className="w-6 h-6 text-purple-400" />

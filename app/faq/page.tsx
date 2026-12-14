@@ -31,6 +31,11 @@ const faqs = [
     category: 'Integration',
   },
   {
+    question: 'Do 76 tools fill up the context window?',
+    answer: 'Not in Rusta. It keeps the 6 tools it uses most in the model’s tool table — semantic search, the searches for functions and types, a file’s outline, an entity’s details and a symbol’s references — and lists the other 70 by name and a one-line description. The model loads a tool’s full definition only when a task needs it. With Rusta 1.4.0 and Devscriptor 1.2.0 that is 4,503 characters of tool definitions and a 6,170-character list, against 55,329 characters for all 76 definitions: about a fifth. Another MCP client that loads tools on demand can do the same, keeping these 6 loaded.',
+    category: 'Integration',
+  },
+  {
     question: 'Is my code sent to any external service?',
     answer: 'No. Your code never leaves your machine. Scanning, parsing, indexing, and search make no network calls, all data lives in a local SQLite file, and there is no telemetry, no analytics, and no tracking of any kind. Devscriptor only touches the network to fetch things you ask for: the one-time embedding-model download the first time the model is needed, the LSP server installs you request, and the VS Code extension’s update check when you run it. None transmits your code, and the first two can be pre-staged so the tool runs fully air-gapped. This makes it well suited for proprietary codebases and environments with strict data-security requirements.',
     category: 'Security',

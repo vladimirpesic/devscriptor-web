@@ -34,7 +34,7 @@ const pillars = [
   {
     icon: Server,
     title: 'Devscriptor, auto-wired',
-    desc: 'Detects your Devscriptor install and registers its 76 MCP tools on first run: the six it uses most are at hand from the first request, and the rest load on demand so they do not crowd the context. Each file the agent writes is checked by its language server, and the errors the change brought come back with the write. Zero configuration.',
+    desc: 'Detects your Devscriptor install and registers its 76 MCP tools on first run: the 6 it uses most are at hand from the first request, and the other 70 load on demand so they do not crowd the context. Each file the agent writes is checked by its language server, and the errors the change brought come back with the write. Zero configuration.',
   },
   {
     icon: KeyRound,

@@ -83,7 +83,9 @@ export function MCPIntegration() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg text-slate-400 mb-6"
           >
-            Native MCP server with 76 total tools: 33 Core + 38 LSP + 5 Architecture
+            Native MCP server with 76 total tools: 33 Core + 38 LSP + 5 Architecture. With Rusta,
+            6 sit in the tool table and the other 70 load on demand, so they do not crowd the
+            context window.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}

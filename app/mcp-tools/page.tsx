@@ -344,6 +344,12 @@ export default function MCPToolsPage() {
               Works with Claude Desktop, Claude Code, Cursor, Cline, Rusta, and any MCP-compatible
               agent.
             </p>
+            <p className="text-base text-slate-400 max-w-2xl mx-auto mb-8">
+              <span className="font-semibold text-emerald-300">They need not fill the context.</span>{' '}
+              Rusta keeps 6 in the model&apos;s tool table — the searches, a file&apos;s outline, an
+              entity and a symbol&apos;s references — and loads the other 70 when a task needs one;
+              a client that loads tools on demand can do the same.
+            </p>
             <div className="flex flex-wrap justify-center gap-4">
               <div className="flex items-center gap-2 px-4 py-2 bg-slate-900/50 rounded-lg border border-slate-800">
                 <Cpu className="w-4 h-4 text-blue-400" />

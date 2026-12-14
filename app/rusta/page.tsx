@@ -1093,7 +1093,7 @@ export default function RustaPage() {
                 { icon: Cpu, label: 'Native Rust · one binary' },
                 { icon: Brain, label: 'Preserved Thinking' },
                 { icon: Sparkles, label: 'Live model catalogues' },
-                { icon: Server, label: 'Devscriptor’s 76 MCP tools' },
+                { icon: Server, label: 'Devscriptor’s 76 tools: 6 loaded, 70 on demand' },
                 { icon: Github, label: `Open source · ${LICENSE_SPDX}` },
               ].map((chip) => (
                 <span
@@ -1361,7 +1361,7 @@ export default function RustaPage() {
       </section>
 
       {/* ───────────────── Devscriptor integration ───────────────── */}
-      <section className="border-t border-slate-900 py-20">
+      <section id="devscriptor" className="scroll-mt-20 border-t border-slate-900 py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-5xl">
             <div className="mb-12 text-center">
@@ -1374,6 +1374,9 @@ export default function RustaPage() {
                 Rusta detects an installed Devscriptor and registers it as the{' '}
                 <code className="text-slate-300">devscriptor</code> MCP server —{' '}
                 <span className="font-semibold text-white">76 tools</span>, with no configuration.
+                Only <span className="font-semibold text-white">6 sit in the tool table</span>; the
+                other 70 are listed in a line each and load when a task needs one, so the tools take
+                about a fifth of the room all 76 definitions would.
               </p>
             </div>
 
