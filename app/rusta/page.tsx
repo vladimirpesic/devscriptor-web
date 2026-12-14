@@ -163,12 +163,12 @@ const harness = [
   {
     icon: FileCheck,
     title: 'The language server’s word',
-    desc: 'With Devscriptor, each file write_file or edit_file changes is checked by its language server, and the file’s errors come with the write’s result, so a change that breaks the build is fixed at once — a Rust file’s include what cargo check finds. A slower server answers with the next step, and a turn the model would end with a check still running waits up to 15 seconds for its errors.',
+    desc: 'With Devscriptor, each file write_file or edit_file changes is checked by its language server, and the errors the change brought come with the write’s result, so a change that breaks the build is fixed at once — a Rust file’s include what cargo check finds. Errors the file had before the agent’s first change to it are only counted. A slower server answers with the next step, a turn the model would end with a check still running waits up to 15 seconds for its errors, and --stream-json shows each word as a language_server event.',
   },
   {
     icon: ShieldCheck,
     title: 'Permissions and guardrails',
-    desc: 'Three modes — default, accept_edits, bypass_permissions — and ordered rules, the first match winning; a compound shell command is matched per segment. Writes to secrets (.env*, .ssh/, *.key, *.pem, …), also through a symlink, and git push, reset, rebase, a forced checkout or switch and clean -f, however git is called, ask in every mode, --yes included. A command that can only read the workspace — ls, cat, grep, rg, find, sed -n, git status, log or diff — runs without asking, in plan mode too, and a yes for the session covers that exact call and no wider. No command, hook or MCP server Rusta starts inherits the variables it reads its API keys from, and on Linux none can read them from Rusta’s own process.',
+    desc: 'Three modes — default, accept_edits, bypass_permissions — and ordered rules, the first match winning; a compound shell command is matched per segment. Writes to secrets (.env*, .ssh/, *.key, *.pem, …), also through a symlink, and git push, reset, rebase, a forced checkout or switch and clean -f, however git is called, ask in every mode, --yes included. A command that can only read the workspace — ls, cat, grep, rg, find, sed -n, git status, log or diff — runs without asking, in plan mode too, and a yes for the session covers that exact call and no wider. The tools that only read do so in the workspace unasked; a read outside it — a dependency’s source, a log in /tmp — is asked about as a command is, and runs unasked with --yes. No command, hook or MCP server Rusta starts inherits the variables it reads its API keys from, and on Linux none can read them from Rusta’s own process.',
   },
   {
     icon: AlertTriangle,
@@ -208,7 +208,7 @@ const harness = [
   {
     icon: Terminal,
     title: 'Headless, REPL and sessions',
-    desc: 'Headless (-p) for scripts and CI, with --stream-json events, and an interactive REPL; a terminal UI builds with --features tui. Sessions are JSONL records, yours alone on disk and written by one process at a time. --resume continues the last conversation with the system prompt it was sent, so the prompt cache still serves it; rusta fork copies a session, and rusta export packs one into a ZIP archive.',
+    desc: 'Headless (-p) for scripts and CI, with --stream-json events, and an interactive REPL; a terminal UI builds with --features tui. A -p --yes run, with nobody to answer, is not offered the tools that ask you questions. Sessions are JSONL records, yours alone on disk and written by one process at a time. --resume continues the last conversation with the system prompt it was sent, so the prompt cache still serves it; rusta fork copies a session, and rusta export packs one into a ZIP archive.',
   },
   {
     icon: Coins,
@@ -1475,7 +1475,7 @@ scope  = "session"`}</code>
                 <ul className="list-disc space-y-2 pl-5">
                   <li>
                     <span className="font-medium text-white">Six tools are at hand from the first request</span>{' '}
-                    — the searches by meaning and by name, a file&apos;s summary, an entity&apos;s
+                    — the searches by meaning and by name, a file&apos;s outline, an entity&apos;s
                     details and a symbol&apos;s references. The other 70 load with{' '}
                     <code className="text-slate-400">select_tools</code> when a task needs one.
                   </li>

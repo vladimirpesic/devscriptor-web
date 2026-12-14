@@ -23,14 +23,14 @@ export const PRODUCTS: Record<ProductId, ProductSpec> = {
   devscriptor: {
     id: 'devscriptor',
     name: 'Devscriptor',
-    version: '1.1.1',
+    version: '1.2.0',
     binary: 'devscriptor',
     repo: 'vladimirpesic/devscriptor',
   },
   rusta: {
     id: 'rusta',
     name: 'Rusta',
-    version: '1.3.1',
+    version: '1.4.0',
     binary: 'rusta',
     repo: 'vladimirpesic/rusta',
   },

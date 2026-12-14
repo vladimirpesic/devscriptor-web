@@ -128,7 +128,7 @@ const lspTools = {
     icon: AlertCircle,
     bgColor: 'bg-red-500/10',
     tools: [
-      { name: 'get_diagnostics', description: 'Diagnostics (errors and warnings) for a file as it is on disk, a Rust file’s cargo check errors included; severity leaves out the less severe, and wait_ms bounds the wait' },
+      { name: 'get_diagnostics', description: 'Diagnostics (errors and warnings) for a file as it is on disk, a Rust file’s cargo check errors included, and rust-analyzer’s own checks left out, with a notice, when the toolchain has no rust-src; severity leaves out the less severe, and wait_ms bounds the wait' },
       { name: 'get_code_actions', description: 'Available code actions for a range' },
       { name: 'get_code_action_resolve', description: 'Resolve an action from get_code_actions' },
     ],
@@ -449,8 +449,10 @@ export default function LSPIntegrationPage() {
               <h2 className="text-3xl font-bold text-white mb-4">38 LSP Tools</h2>
               <p className="text-slate-400 max-w-2xl mx-auto">
                 Live language-server features exposed as MCP tools, organized by category. The position
-                tools take a symbol <code className="text-slate-300">name</code>, resolved from the
-                index, or <code className="text-slate-300">file_path</code>,{' '}
+                tools take a symbol <code className="text-slate-300">name</code> — qualified by its
+                owner where that tells it apart (<code className="text-slate-300">Cart.total</code>),
+                a field&apos;s or a variable&apos;s too — resolved from the index or the code of the
+                file named, or <code className="text-slate-300">file_path</code>,{' '}
                 <code className="text-slate-300">line</code> and{' '}
                 <code className="text-slate-300">character</code>, counted from 0 as LSP counts them;
                 every result with a position carries a <code className="text-slate-300">cite</code>{' '}

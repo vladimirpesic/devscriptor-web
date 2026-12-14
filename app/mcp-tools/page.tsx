@@ -60,7 +60,7 @@ const coreTools = {
   search: [
     { name: 'search_entities', description: 'Search entity names; entity_type filters by kind. semantic_search matches on body text' },
     { name: 'search_functions', description: 'Search functions by name, optionally within files whose path matches' },
-    { name: 'search_classes', description: 'Search classes and types by name, optionally within files whose path matches' },
+    { name: 'search_classes', description: 'Search types by name — classes, structs, enums, interfaces, traits, type aliases — each match naming its kind, optionally within files whose path matches' },
     { name: 'fuzzy_search', description: 'Typo-tolerant fuzzy search over entity names (scores every candidate, not a substring match)' },
     { name: 'semantic_search', description: 'Hybrid search by meaning: keyword (BM25) and vector rankings, fused. The server embeds the candidates a query touches on demand, so it works right after a scan. Omit entity_type to search every kind', params: `{
   "query": "function to read and parse config files",
@@ -101,7 +101,7 @@ const coreTools = {
   fileContext: [
     { name: 'describe_file', description: "Describe a file's contents: its entities and a numbered excerpt" },
     { name: 'describe_modification', description: 'Describe what a modification would do' },
-    { name: 'get_file_context', description: 'A file’s entities with a source excerpt around each, its imports, and the files the graph connects it to' },
+    { name: 'get_file_context', description: 'A file’s outline — each entity’s lines, name and signature — its imports, and the files the graph connects it to; with context_lines, the source around each definition, no line twice' },
     { name: 'validate_file_edit', description: 'Validate a file edit with context' },
     { name: 'query_with_context', description: 'Query with context awareness' },
   ],
@@ -130,7 +130,7 @@ const lspTools = {
     { name: 'get_completion_resolve', description: 'Resolve a completion item from get_completions' },
   ],
   diagnostics: [
-    { name: 'get_diagnostics', description: 'Diagnostics (errors and warnings) for a file as it is on disk: severity leaves out the less severe, wait_ms bounds the wait. A Rust file’s include what cargo check finds; stale and checking say when the answer may be incomplete' },
+    { name: 'get_diagnostics', description: 'Diagnostics (errors and warnings) for a file as it is on disk: severity leaves out the less severe, wait_ms bounds the wait. A Rust file’s include what cargo check finds, and rust-analyzer’s own checks are left out, with a notice, when the toolchain has no rust-src; stale and checking say when the answer may be incomplete' },
     { name: 'get_code_actions', description: 'Available code actions for a range' },
     { name: 'get_code_action_resolve', description: 'Resolve an action from get_code_actions' },
   ],
@@ -429,8 +429,12 @@ export default function MCPToolsPage() {
                   <code className="text-slate-300">lsp_arch_detect</code> finds its language — and
                   stops after 10 minutes unused. Before each call the server is brought up to date
                   with the disk: the files it holds open that changed are sent again, and it hears
-                  of the others the index found changed. Positions are 0-based, and every result
-                  with one carries a 1-based <code className="text-slate-300">cite</code> to quote. Missing
+                  of the others the index found changed. A symbol is named by its{' '}
+                  <code className="text-slate-300">name</code> — qualified by its owner where that
+                  tells it apart (<code className="text-slate-300">Cart.total</code>), a field&apos;s or
+                  a variable&apos;s too, with the file it is in — or by its position. Positions are
+                  0-based, and every result with one carries a 1-based{' '}
+                  <code className="text-slate-300">cite</code> to quote. Missing
                   servers are installed with the Architecture tools or{' '}
                   <code className="text-slate-300">devscriptor lsp setup</code>.
                 </p>
