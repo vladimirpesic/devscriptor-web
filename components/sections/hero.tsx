@@ -71,7 +71,8 @@ export function Hero() {
               </span>{' '}
               Rusta keeps the 6 it uses most in the model&apos;s tool table and lists the other 70
               in a line each, loading one only when a task needs it: about a fifth of the room all
-              76 definitions would take.{' '}
+              76 definitions would take. Claude Code loads the same 6 upfront and keeps the other 70
+              behind its tool search.{' '}
               <a href="/rusta/#devscriptor" className="whitespace-nowrap text-blue-400 hover:text-blue-300">
                 How it works
               </a>
@@ -88,7 +89,7 @@ export function Hero() {
             <div className="flex flex-col items-center gap-2 p-4 rounded-xl bg-slate-900/50 border border-slate-800">
               <Zap className="w-6 h-6 text-yellow-400" />
               <span className="text-white font-semibold">76 MCP Tools</span>
-              <span className="text-xs text-slate-400 text-center">In Rusta: 6 loaded, 70 on demand</span>
+              <span className="text-xs text-slate-400 text-center">In Rusta and Claude Code: 6 loaded, 70 on demand</span>
             </div>
             <div className="flex flex-col items-center gap-2 p-4 rounded-xl bg-slate-900/50 border border-slate-800">
               <Layers className="w-6 h-6 text-purple-400" />

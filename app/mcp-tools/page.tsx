@@ -347,8 +347,9 @@ export default function MCPToolsPage() {
             <p className="text-base text-slate-400 max-w-2xl mx-auto mb-8">
               <span className="font-semibold text-emerald-300">They need not fill the context.</span>{' '}
               Rusta keeps 6 in the model&apos;s tool table — the searches, a file&apos;s outline, an
-              entity and a symbol&apos;s references — and loads the other 70 when a task needs one;
-              a client that loads tools on demand can do the same.
+              entity and a symbol&apos;s references — and loads the other 70 when a task needs one.
+              Claude Code loads the same 6 upfront and keeps the other 70 behind its tool search;
+              another client that loads tools on demand can do the same.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <div className="flex items-center gap-2 px-4 py-2 bg-slate-900/50 rounded-lg border border-slate-800">
@@ -489,11 +490,39 @@ export default function MCPToolsPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card className="bg-slate-900/50 border-slate-800 md:col-span-2">
+                <CardHeader>
+                  <CardTitle className="text-lg text-white flex items-center gap-2">
+                    <Terminal className="w-5 h-5 text-orange-400" />
+                    Claude Code
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <pre tabIndex={0} className="bg-slate-950 rounded-lg p-4 text-xs font-mono text-slate-300 overflow-x-auto border border-slate-800">
+                    <code>{`claude mcp add --transport stdio devscriptor -- devscriptor mcp`}</code>
+                  </pre>
+                  <p className="text-xs text-slate-400 mt-3">
+                    This adds Devscriptor for the project you run it in; add{' '}
+                    <code className="text-slate-400">--scope user</code> for all your projects, or{' '}
+                    <code className="text-slate-400">--scope project</code> to share it through the
+                    project&apos;s <code className="text-slate-400">.mcp.json</code>. The folder you
+                    start Claude Code in is the server&apos;s workspace.
+                  </p>
+                  <p className="text-xs text-slate-400 mt-2">
+                    Claude Code keeps MCP tools behind its tool search. Devscriptor marks the 6 tools
+                    that start most tasks to load upfront, and the other 70 wait until Claude searches
+                    for them. To keep all 76 behind the search, add{' '}
+                    <code className="text-slate-400">&quot;alwaysLoad&quot;: false</code> to the
+                    server&apos;s entry.
+                  </p>
+                </CardContent>
+              </Card>
+
               <Card className="bg-slate-900/50 border-slate-800">
                 <CardHeader>
                   <CardTitle className="text-lg text-white flex items-center gap-2">
                     <Workflow className="w-5 h-5 text-blue-400" />
-                    Claude Desktop / Claude Code / Cline
+                    Claude Desktop / Cline
                   </CardTitle>
                 </CardHeader>
                 <CardContent>

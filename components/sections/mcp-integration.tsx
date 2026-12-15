@@ -42,7 +42,8 @@ const toolCategories = [
 ]
 
 const supportedAgents = [
-  { name: 'Claude Desktop & Code', status: 'mcpServers entry', color: 'text-orange-400' },
+  { name: 'Claude Code', status: 'claude mcp add', color: 'text-orange-400' },
+  { name: 'Claude Desktop', status: 'mcpServers entry', color: 'text-orange-300' },
   { name: 'Cursor', status: 'mcpServers entry', color: 'text-blue-400' },
   { name: 'Cline', status: 'mcpServers entry', color: 'text-purple-400' },
   { name: 'Rusta', status: 'Detected automatically', color: 'text-amber-400' },
@@ -83,9 +84,9 @@ export function MCPIntegration() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg text-slate-400 mb-6"
           >
-            Native MCP server with 76 total tools: 33 Core + 38 LSP + 5 Architecture. With Rusta,
-            6 sit in the tool table and the other 70 load on demand, so they do not crowd the
-            context window.
+            Native MCP server with 76 total tools: 33 Core + 38 LSP + 5 Architecture. In Rusta and
+            Claude Code, 6 are loaded from the start and the other 70 on demand, so they do not
+            crowd the context window.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -160,7 +161,7 @@ export function MCPIntegration() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="max-w-3xl mx-auto"
+          className="max-w-4xl mx-auto"
         >
           <div className="text-center mb-6">
             <h3 className="text-lg font-semibold text-white mb-2">Supported AI Agents</h3>
@@ -168,9 +169,12 @@ export function MCPIntegration() {
               Any MCP client that starts a stdio server: <code className="text-slate-400">devscriptor mcp</code>.
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
             {supportedAgents.map((agent, index) => (
-              <div key={index} className="bg-slate-900/50 border border-slate-800 rounded-lg p-4 text-center">
+              <div
+                key={index}
+                className="bg-slate-900/50 border border-slate-800 rounded-lg p-4 text-center last:col-span-2 md:last:col-span-1"
+              >
                 <div className={`text-sm font-medium ${agent.color}`}>{agent.name}</div>
                 <div className="text-xs text-slate-400 mt-1">{agent.status}</div>
               </div>

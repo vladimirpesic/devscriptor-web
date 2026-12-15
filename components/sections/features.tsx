@@ -85,7 +85,7 @@ const features = [
   {
     icon: Zap,
     title: 'MCP Server Built-in',
-    description: 'Native integration with 76 total tools: 33 Core + 38 LSP + 5 Architecture. With Rusta, 6 are loaded and the other 70 load on demand.',
+    description: 'Native integration with 76 total tools: 33 Core + 38 LSP + 5 Architecture. In Rusta and Claude Code, 6 are loaded and the other 70 load on demand.',
     accent: 'text-yellow-400',
     bgColor: 'bg-yellow-500/10',
   },

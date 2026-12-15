@@ -66,7 +66,7 @@ const devscriptorSteps = [
   {
     n: 4,
     title: 'Connect your AI agent',
-    desc: 'Point Claude Desktop, Claude Code, Cursor or Cline at the devscriptor binary with args ["mcp"] for all 76 MCP tools over stdio. Rusta finds it on its own.',
+    desc: 'Point Claude Desktop, Cursor or Cline at the devscriptor binary with args ["mcp"] for all 76 MCP tools over stdio; in Claude Code, run claude mcp add --transport stdio devscriptor -- devscriptor mcp. Rusta finds it on its own.',
     code: 'devscriptor mcp',
   },
 ]

@@ -101,8 +101,19 @@ devscriptor watch . --embed`,
 
 const configExamples = [
   {
+    id: 'claude-code',
+    title: 'Claude Code',
+    description: 'Add the server with the claude CLI. Claude Code loads the 6 tools that start most tasks upfront, and the other 70 when Claude searches for them.',
+    code: `# For the project you run it in
+claude mcp add --transport stdio devscriptor -- devscriptor mcp
+
+# For all your projects
+claude mcp add --transport stdio --scope user devscriptor -- devscriptor mcp`,
+    language: 'bash',
+  },
+  {
     id: 'claude-desktop',
-    title: 'Claude Desktop / Claude Code / Cline',
+    title: 'Claude Desktop / Cline',
     description: 'Point your client at the devscriptor binary on your PATH, with the mcp subcommand.',
     code: `{
   "mcpServers": {
