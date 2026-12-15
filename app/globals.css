@@ -123,6 +123,109 @@ code {
   }
 }
 
+/* Hero glows: soft light behind the home page's headline, three radial
+   gradients that fade out the way a CSS blur(64px) fades a circle. A blur
+   filter on a large element costs a phone's GPU a texture several times the
+   element's size, redrawn as it moves; mobile Chrome, short of memory for its
+   tiles, then shows stale ones over the page. Gradients paint like any
+   background.
+   They drift from tablet width up, as compositor animations that move a
+   finished layer, and hold still for anyone who asks for reduced motion. */
+.hero-glow {
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero-glow-blue {
+  top: -3rem;
+  left: -5.5rem;
+  width: 34rem;
+  height: 34rem;
+  background: radial-gradient(
+    closest-side,
+    rgb(59 130 246 / 0.2) 0%,
+    rgb(59 130 246 / 0.17) 26%,
+    rgb(59 130 246 / 0.1) 53%,
+    rgb(59 130 246 / 0.03) 76%,
+    transparent 100%
+  );
+}
+
+.hero-glow-cyan {
+  right: -5.5rem;
+  bottom: -3rem;
+  width: 40rem;
+  height: 40rem;
+  background: radial-gradient(
+    closest-side,
+    rgb(6 182 212 / 0.2) 0%,
+    rgb(6 182 212 / 0.19) 30%,
+    rgb(6 182 212 / 0.1) 60%,
+    rgb(6 182 212 / 0.03) 80%,
+    transparent 100%
+  );
+}
+
+.hero-glow-emerald {
+  top: 50%;
+  left: 50%;
+  width: 53.5rem;
+  height: 53.5rem;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgb(16 185 129 / 0.1) 0%,
+    rgb(16 185 129 / 0.1) 35%,
+    rgb(16 185 129 / 0.05) 70%,
+    rgb(16 185 129 / 0.016) 85%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero-glow-blue {
+    animation: hero-glow-blue 8s ease-in-out infinite;
+  }
+
+  .hero-glow-cyan {
+    animation: hero-glow-cyan 10s ease-in-out infinite;
+  }
+
+  .hero-glow-emerald {
+    animation: hero-glow-emerald 6s ease-in-out infinite;
+  }
+}
+
+@keyframes hero-glow-blue {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(50px, 30px);
+  }
+}
+
+@keyframes hero-glow-cyan {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-30px, -50px);
+  }
+}
+
+@keyframes hero-glow-emerald {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
 /* Gradient background */
 .gradient-bg {
   background: radial-gradient(ellipse at top, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
