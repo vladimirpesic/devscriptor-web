@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     question: 'Do 76 tools fill up the context window?',
-    answer: 'Not in Rusta or Claude Code. Rusta keeps the 6 tools it uses most in the model’s tool table — semantic search, the searches for functions and types, a file’s outline, an entity’s details and a symbol’s references — and lists the other 70 by name and a one-line description. The model loads a tool’s full definition only when a task needs it. With Rusta 1.4.0 and Devscriptor 1.3.0 that is 4,503 characters of tool definitions and a 6,170-character list, against 55,329 characters for all 76 definitions: about a fifth. Claude Code keeps MCP tools behind its tool search, and Devscriptor marks the same 6 to load upfront, so Claude Code holds their definitions and the other 70 by name until Claude needs one. Another MCP client that loads tools on demand can do the same, keeping these 6 loaded.',
+    answer: 'Not in Rusta or Claude Code. Rusta keeps the 6 tools it uses most in the model’s tool table — semantic search, the searches for functions and types, a file’s outline, an entity’s details and a symbol’s references — and lists the other 70 by name and a one-line description. The model loads a tool’s full definition only when a task needs it. With Rusta 1.4.0 and Devscriptor 1.3.1 that is 4,503 characters of tool definitions and a 6,170-character list, against 55,329 characters for all 76 definitions: about a fifth. Claude Code keeps MCP tools behind its tool search, and Devscriptor marks the same 6 to load upfront, so Claude Code holds their definitions and the other 70 by name until Claude needs one. Another MCP client that loads tools on demand can do the same, keeping these 6 loaded.',
     category: 'Integration',
   },
   {
