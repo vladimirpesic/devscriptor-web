@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { HelpCircle, Mail, Sparkles } from 'lucide-react'
 import { DEEPSWE, MODEL_RESULTS, MULTILINGUAL } from '@/lib/benchmarks'
+import { SPONSOR_FAQ } from '@/lib/sponsorship'
 
 // Each model's score, best first: "81.3% with DeepSeek V4.1-Flash, …".
 const SCORES = [...MODEL_RESULTS]
@@ -97,7 +98,7 @@ const faqs = [
   },
   {
     question: 'Is Devscriptor free?',
-    answer: 'Yes. Devscriptor and Rusta are free software under the GNU General Public License v3.0: free for personal, open-source and commercial use alike, with no license key, no account and no expiry. Pre-built archives for Linux (x86_64 and aarch64), macOS (Apple Silicon and Intel) and Windows (x86_64) are on GitHub Releases — download, extract and run — or build them from source.',
+    answer: 'Yes. Devscriptor and Rusta are free software under the GNU General Public License v3.0: free for personal, open-source and commercial use alike, with no license key, no account and no expiry. Pre-built archives for Linux (x86_64 and aarch64), macOS (Apple Silicon and Intel) and Windows (x86_64) are on GitHub Releases — download, extract and run — or build them from source. Development is funded by voluntary sponsorship, which changes none of these terms and is never required.',
     category: 'General',
   },
   {
@@ -115,6 +116,7 @@ const faqs = [
     answer: 'No. There is nothing to activate and no phone-home: the release archives are built from the public source by GitHub Actions, and run the same on a laptop, in a dev container, or on a CI runner with no outbound internet.',
     category: 'General',
   },
+  ...SPONSOR_FAQ.map((item) => ({ ...item, category: 'Sponsorship' })),
 ]
 
 const categories = Array.from(new Set(faqs.map(faq => faq.category)))

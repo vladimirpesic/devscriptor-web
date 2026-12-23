@@ -10,11 +10,13 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { RUSTA_VERSION, repoUrl } from '@/lib/github'
 import { LICENSE_BADGE, LICENSE_SPDX, LICENSE_SUMMARY, RUSTA_NOT_AFFILIATED } from '@/lib/licensing'
+import { CORPORATE_EMAIL_HREF, MONTHLY_URL } from '@/lib/sponsorship'
 import {
   AlertTriangle,
   Bot,
   Boxes,
   Brain,
+  Building2,
   Coins,
   Cpu,
   Download,
@@ -24,6 +26,8 @@ import {
   GitBranch,
   GitFork,
   Github,
+  HandHeart,
+  Heart,
   KeyRound,
   Layers,
   Lock,
@@ -1854,6 +1858,51 @@ action  = "allow"`}</code>
 cargo build --release -p rusta-cli                  # target/release/rusta
 cargo build --release -p rusta-cli --features tui   # with the terminal UI`}</code>
               </pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sponsorship — optional; the license is the same either way. */}
+      <section className="border-t border-slate-900 py-16">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto max-w-3xl rounded-2xl border border-rose-500/20 bg-rose-500/5 p-8 text-center">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-rose-500/10">
+              <HandHeart aria-hidden="true" className="h-6 w-6 text-rose-400" />
+            </div>
+            <h2 className="mb-3 text-2xl font-bold text-white">
+              Rusta is free; help keep it that way
+            </h2>
+            <p className="mx-auto mb-6 max-w-xl text-slate-400">
+              Rusta is {LICENSE_SPDX}, for personal and commercial work alike, with no key and no
+              seats. Sponsorship is optional: it pays for maintenance, signed builds, CI and the
+              benchmark runs, and from $100 a month companies can be listed on the sponsor page
+              and get a best-effort support channel.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <a
+                href="/sponsor/"
+                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-rose-600 to-pink-600 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              >
+                <Heart aria-hidden="true" className="h-4 w-4" />
+                Sponsorship tiers
+              </a>
+              <a
+                href={MONTHLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700"
+              >
+                <Github aria-hidden="true" className="h-4 w-4" />
+                Sponsor on GitHub
+              </a>
+              <a
+                href={CORPORATE_EMAIL_HREF}
+                className="inline-flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-5 py-2.5 text-sm font-medium text-blue-200 transition-colors hover:bg-blue-500/20"
+              >
+                <Building2 aria-hidden="true" className="h-4 w-4" />
+                Corporate sponsorship
+              </a>
             </div>
           </div>
         </div>

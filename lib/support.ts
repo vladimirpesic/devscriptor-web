@@ -1,6 +1,7 @@
-// Voluntary support through GitHub Sponsors, once or monthly, in any amount; it
-// grants nothing. Both links open the same Sponsors page, on its one-time or its
-// monthly option.
+// Voluntary sponsorship through GitHub Sponsors, monthly or one-time, in any
+// amount. Both links open the same Sponsors page, on its monthly or its
+// one-time option; the tiers, what the money funds and the corporate path live
+// in lib/sponsorship.ts.
 //
 // External URLs, so callers open them in a new tab with rel="noopener". The
 // deploy check (scripts/check-downloads.mts) probes them too, so a dead link
@@ -18,6 +19,6 @@ import type { NavItem } from './navigation'
 export const SPONSORS_URL = 'https://github.com/sponsors/vladimirpesic'
 
 export const supportNav: NavItem[] = [
-  { label: 'One-time tip', href: `${SPONSORS_URL}?frequency=one-time` },
-  { label: 'Monthly support', href: `${SPONSORS_URL}?frequency=recurring` },
+  { label: 'Sponsor monthly', href: `${SPONSORS_URL}?frequency=recurring` },
+  { label: 'One-time sponsorship', href: `${SPONSORS_URL}?frequency=one-time` },
 ]

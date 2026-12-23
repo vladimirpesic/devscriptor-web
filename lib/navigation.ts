@@ -43,6 +43,7 @@ export const resourceNav: NavItem[] = [
   { label: 'Security', href: '/security/' },
   { label: 'FAQ', href: '/faq/' },
   { label: 'License', href: '/terms/' },
+  { label: 'Sponsor', href: '/sponsor/' },
 ]
 
 /** The repositories. External: opened in a new tab. */
@@ -50,7 +51,5 @@ export const sourceNav: NavItem[] = [
   { label: 'Devscriptor on GitHub', href: repoUrl('devscriptor') },
   { label: 'Rusta on GitHub', href: repoUrl('rusta') },
 ]
-
-export { supportNav } from './support'
 
 export const CONTACT_EMAIL = 'contact@devscriptor.com'

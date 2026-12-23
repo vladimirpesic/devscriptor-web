@@ -18,7 +18,8 @@ import {
   Share2,
   Code2,
 } from 'lucide-react'
-import { CONTACT_EMAIL, supportNav } from '@/lib/navigation'
+import { CONTACT_EMAIL } from '@/lib/navigation'
+import { supportNav } from '@/lib/support'
 import { COPYRIGHT, LICENSE_NAME, LICENSE_SPDX, RUSTA_NOT_AFFILIATED } from '@/lib/licensing'
 import { WEBSITE_REPO_URL, licenseUrl, repoUrl } from '@/lib/github'
 
@@ -272,15 +273,17 @@ export default function LicensePage() {
               </p>
             </div>
 
-            {/* Support (optional) */}
+            {/* Sponsorship (optional) */}
             <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-6">
               <h2 className="mb-2 flex items-center gap-2 text-2xl font-bold text-white">
                 <HandHeart className="h-5 w-5 text-rose-400" />
-                Support development (optional)
+                Sponsorship (optional)
               </h2>
               <p className="mb-4 text-slate-400">
-                Nothing here is required, and paying changes none of your rights. If the tools save
-                you time and you would like to help fund the work, you can chip in.
+                Nothing here is required, and paying changes none of your rights: the license
+                already grants everything above, to everyone. Sponsorship is voluntary and funds
+                maintenance — releases, signed builds, CI and the benchmark runs. Sponsors can be
+                listed and reach a best-effort support channel; there is still no license to buy.
               </p>
               <div className="flex flex-wrap gap-3">
                 {supportNav.map((link) => (
@@ -295,9 +298,21 @@ export default function LicensePage() {
                     {link.label}
                   </a>
                 ))}
+                <a
+                  href="/sponsor/"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-700"
+                >
+                  <Building2 className="h-4 w-4" />
+                  Sponsorship tiers
+                </a>
               </div>
               <p className="mt-3 text-xs text-slate-400">
-                Payments go through GitHub Sponsors, under GitHub&rsquo;s terms.
+                Payments go through GitHub Sponsors, under GitHub&rsquo;s terms; tiers, corporate
+                billing and what the money funds are on the{' '}
+                <a href="/sponsor/" className="text-cyan-400 underline underline-offset-4">
+                  sponsor page
+                </a>
+                .
               </p>
             </div>
 
@@ -310,7 +325,7 @@ export default function LicensePage() {
               <p className="text-slate-400">
                 devscriptor.com is a static site: it sets no cookies and runs no analytics or
                 trackers, and its fonts are served from the site itself. The download buttons and
-                the support links lead to GitHub, under its own privacy policy. What
+                the GitHub sponsorship links lead to GitHub, under its own privacy policy. What
                 the tools themselves send over the network is on{' '}
                 <a href="/security/" className="text-cyan-400 underline-offset-4 underline">
                   Security &amp; Privacy

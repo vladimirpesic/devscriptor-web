@@ -8,6 +8,7 @@ import { MCPIntegration } from '@/components/sections/mcp-integration'
 import { ContextGraph } from '@/components/sections/context-graph'
 import { Rusta } from '@/components/sections/rusta'
 import { Security } from '@/components/sections/security'
+import { Sponsors } from '@/components/sections/sponsors'
 import { Footer } from '@/components/footer'
 import { DownloadSection } from '@/components/download-section'
 
@@ -28,6 +29,7 @@ export default function Home() {
       <ContextGraph />
       <Rusta />
       <Security />
+      <Sponsors />
       <Footer />
       <BackToTop />
     </main>

@@ -22,6 +22,7 @@ export const INDEXED_PAGES = [
   '/benchmarks/',
   '/security/',
   '/faq/',
+  '/sponsor/',
   '/terms/',
 ]
 

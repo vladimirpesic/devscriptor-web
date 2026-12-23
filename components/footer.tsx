@@ -2,15 +2,19 @@
 
 import { Mail, Heart } from 'lucide-react'
 import { BrandMark } from '@/components/brand-mark'
-import { productNav, moduleNav, resourceNav, sourceNav, supportNav, CONTACT_EMAIL } from '@/lib/navigation'
-import { COPYRIGHT, LICENSE_NAME } from '@/lib/licensing'
+import { productNav, moduleNav, resourceNav, sourceNav, CONTACT_EMAIL } from '@/lib/navigation'
+import { supportNav } from '@/lib/support'
+import { sponsorNav } from '@/lib/sponsorship'
+import { COPYRIGHT, LICENSE_NAME, LICENSE_SPDX } from '@/lib/licensing'
 import Link from 'next/link'
 
 // Same groups, same order as the header — both read from lib/navigation.
+// Sponsor is in the header's Resources dropdown, but has its own column here,
+// so it is left out of Resources in the footer.
 const footerLinks = {
   Product: productNav,
   Modules: moduleNav,
-  Resources: [...resourceNav, ...sourceNav],
+  Resources: [...resourceNav.filter((link) => link.href !== '/sponsor/'), ...sourceNav],
 }
 
 export function Footer() {
@@ -59,14 +63,24 @@ export function Footer() {
             </div>
           ))}
 
-          {/* Support — voluntary, through GitHub Sponsors. It grants nothing: both
-              tools are open source either way. */}
+          {/* Sponsor — voluntary, through GitHub Sponsors. It funds maintenance;
+              the license is the same for everyone either way. */}
           <div>
             <h4 className="text-white font-semibold mb-4 flex items-center gap-1.5">
               <Heart className="w-3.5 h-3.5 text-rose-400" />
-              Support
+              Sponsor
             </h4>
             <ul className="space-y-3">
+              {sponsorNav.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className="text-slate-400 hover:text-white text-sm transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
               {supportNav.map((link) => (
                 <li key={link.label}>
                   <a
@@ -80,7 +94,10 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-xs text-slate-450">Optional, through GitHub Sponsors. Unlocks nothing.</p>
+            <p className="mt-3 text-xs text-slate-450">
+              Optional, from $5 a month. It funds maintenance; both tools stay {LICENSE_SPDX} for
+              everyone.
+            </p>
           </div>
         </div>
 
