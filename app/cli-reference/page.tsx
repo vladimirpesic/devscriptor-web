@@ -259,7 +259,7 @@ const utilityCommands: Command[] = [
   {
     name: 'cache-stats / perf-stats',
     usage: 'cache-stats',
-    description: 'Parser cache hit/miss stats, and performance metrics collected during the session.',
+    description: 'What each cache holds and how long it lasts; the number of CPU cores, memory use and a short CPU self-check.',
     options: [],
     examples: ['devscriptor cache-stats', 'devscriptor perf-stats'],
   },
