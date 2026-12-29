@@ -78,7 +78,7 @@ const features = [
   {
     icon: Shield,
     title: '100% Local & Private',
-    description: 'Your code never leaves your machine: no telemetry, no backend. The network is used only to download the embedding model once and the language servers you ask for.',
+    description: 'Devscriptor never sends your code anywhere: no telemetry, no backend. The network is used only to download the embedding model once and the language servers you ask for.',
     accent: 'text-cyan-400',
     bgColor: 'bg-cyan-500/10',
   },
@@ -99,7 +99,7 @@ const features = [
   {
     icon: Network,
     title: 'Relationship Mapping',
-    description: 'Calls, type and value uses, inheritance, implementations, members and imports, resolved across files.',
+    description: 'Calls, type and value uses, inheritance, implementations, members and imports, across files. A link that could be any of several is marked ambiguous.',
     accent: 'text-indigo-400',
     bgColor: 'bg-indigo-500/10',
   },

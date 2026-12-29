@@ -61,8 +61,8 @@ export function Security() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4"
           >
-            <span className="text-white">Your Code Never Leaves</span>{' '}
-            <span className="text-gradient">Your Machine</span>
+            <span className="text-white">Devscriptor Never Sends</span>{' '}
+            <span className="text-gradient">Your Code Anywhere</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -71,7 +71,8 @@ export function Security() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg text-slate-400 mb-6"
           >
-            100% local processing. No telemetry. Built for proprietary codebases.
+            100% local processing. No telemetry. Your AI agent sends what it reads to the model you
+            choose for it; with a local model, nothing leaves your machine.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}

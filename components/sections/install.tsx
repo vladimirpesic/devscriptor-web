@@ -33,7 +33,7 @@ const installMethods: {
 const prerequisites = [
   'One self-contained binary — no OpenSSL or extra packages to install',
   'Linux: glibc 2.17+ · macOS 11+ (Apple Silicon & Intel) · Windows 10+ (x86_64)',
-  '4 GB free RAM to embed (scanning needs none); language runtimes only for the language servers',
+  '4 GB free RAM to embed (a scan needs a few hundred MB); language runtimes only for the language servers',
 ]
 
 export function Install() {

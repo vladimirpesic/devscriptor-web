@@ -1143,9 +1143,9 @@ export default function RustaPage() {
                 Frontier models, lowest-common-denominator plumbing
               </h2>
               <p className="mx-auto max-w-3xl text-lg text-slate-400">
-                Kimi, GLM and DeepSeek are among the strongest coding models available — and most
-                agents reach them through a generic OpenAI-compatible interface that quietly
-                discards what each one was built around. Rusta speaks each vendor’s own contract.
+                Kimi, GLM and DeepSeek each have an API of their own, and an agent that reaches them
+                through a generic OpenAI-compatible interface can lose what is particular to each.
+                Rusta speaks each vendor’s own contract.
               </p>
             </div>
 

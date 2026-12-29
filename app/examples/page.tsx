@@ -19,7 +19,7 @@ const examples = [
     id: 'scan',
     title: 'Scan a Codebase',
     description: 'Build the knowledge graph. Fast structural scan — no model loaded.',
-    code: `# Fast structural scan (FTS5 search ready in seconds)
+    code: `# Structural scan (keyword search is ready when it ends)
 devscriptor scan ./my-project
 
 # Only Python files, exclude tests

@@ -43,7 +43,7 @@ const modules = [
     bgColor: 'bg-orange-500/10',
     description: 'The heart of Devscriptor. Handles parsing, analysis, storage, and embeddings.',
     components: [
-      { icon: Code2, name: 'Parser', desc: '26 Tree-sitter Grammars', detail: 'Dedicated grammar per language for accurate AST extraction' },
+      { icon: Code2, name: 'Parser', desc: '26 Tree-sitter Grammars', detail: 'A grammar of its own for every language' },
       { icon: GitBranch, name: 'File Scanner', desc: 'ignore crate', detail: 'Parallel, gitignore-aware discovery (ripgrep engine)' },
       { icon: ListFilter, name: 'Incremental', desc: 'mtime+size+XXH3', detail: 'Fast-path re-scans of only the files that changed' },
       { icon: Database, name: 'Database', desc: 'SQLite + FTS5 + vec0', detail: 'Single-file graph with FTS5 keyword and sqlite-vec search' },

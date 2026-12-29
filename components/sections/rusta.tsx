@@ -95,9 +95,9 @@ export function Rusta() {
                   transition={{ duration: 0.5, delay: 0.2 }}
                   className="mx-auto max-w-2xl text-lg text-slate-400"
                 >
-                  Kimi, GLM and DeepSeek are among the strongest coding models available — and most
-                  agents reach them through a generic OpenAI-compatible shim that quietly drops what
-                  makes them good. Rusta is the coding agent that doesn&apos;t.
+                  Kimi, GLM and DeepSeek each have an API of their own, and an agent that reaches them
+                  through a generic OpenAI-compatible interface can lose what is particular to each:
+                  preserved reasoning, effort levels, output limits. Rusta speaks all three.
                 </motion.p>
               </div>
 

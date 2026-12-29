@@ -136,9 +136,9 @@ export default function LanguagesPage() {
               <span className="text-white">Parsed with Tree-sitter</span>
             </h1>
             <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-              Devscriptor wires 26 tree-sitter grammars for consistent, high-accuracy parsing across
-              systems, web, JVM, .NET, and mobile stacks — extracting functions, classes, structs,
-              enums, interfaces, components, and their relationships.
+              Devscriptor parses systems, web, JVM, .NET, and mobile code with 26 tree-sitter grammars,
+              extracting functions, classes, structs, enums, interfaces, components, and their
+              relationships.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4 text-sm">
               <div className="bg-slate-900/50 border border-slate-800 rounded-lg px-4 py-2">
@@ -213,8 +213,8 @@ export default function LanguagesPage() {
           <div className="max-w-2xl mx-auto text-center">
             <p className="text-sm text-slate-400">
               Built on Tree-sitter 0.27, an incremental parsing library. The TypeScript
-              grammar covers both TypeScript and TSX, so 26 crates wire 27 grammars in total — every
-              language gets a dedicated parser for accurate syntax-tree extraction.
+              grammar covers both TypeScript and TSX, so 26 crates wire 27 grammars in total: every
+              language has a grammar of its own.
             </p>
             <p className="text-sm text-slate-400 mt-4">
               Markdown is indexed too, a heading section at a time rather than through a

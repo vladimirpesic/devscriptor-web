@@ -73,7 +73,7 @@ const coreTools = {
 }` },
   ],
   quality: [
-    { name: 'find_dead_code', description: 'Find the functions and classes nothing reaches — no call, reference, use or supertype, nor a runtime, framework or test runner — each with a confidence and a reason' },
+    { name: 'find_dead_code', description: 'Find the functions and classes nothing in the index reaches — no call, reference, use or supertype, nor a runtime, framework or test runner — each with a confidence and a reason' },
     { name: 'analyze_complexity', description: 'Rank the functions in scope by cyclomatic complexity' },
   ],
   entities: [
@@ -85,7 +85,7 @@ const coreTools = {
     { name: 'get_relationships', description: 'What an entity is linked to — calls, uses, supertypes, members — with where each end is and the lines a call is made on' },
   ],
   impact: [
-    { name: 'get_change_impact', description: 'What a change touches, read from git — the uncommitted changes by default, or against a revision, or a range a..b: the entities it changes, what depends on them up to depth relationships away, and the tests among them to run', params: `{
+    { name: 'get_change_impact', description: 'What a change touches, read from git — the uncommitted changes by default, or against a revision, or a range a..b: the entities it changes, what the graph shows depending on them up to depth relationships away, and the tests among those', params: `{
   "path": "/path/to/project",
   "base": "main",
   "depth": 3

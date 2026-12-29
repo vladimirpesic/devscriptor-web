@@ -33,7 +33,7 @@ const features = [
     description: 'A memory-safe engine with zero-cost abstractions, designed to run efficiently on everyday developer hardware.',
     details: [
       'Multi-threaded parsing (scales to num_cpus)',
-      'Extraction in time linear in each file’s size',
+      'Each file read once, size-capped',
       'Batched, WAL-mode SQLite transactions',
       'Content-hash caches skip redundant parsing & inference',
     ],
@@ -138,7 +138,7 @@ const features = [
   {
     icon: Shield,
     title: '100% Local & Private',
-    description: 'Your code never leaves your machine. Scanning, indexing and search make no network calls, and there is no Devscriptor backend.',
+    description: 'Devscriptor never sends your code anywhere. Scanning, indexing and search make no network calls, and there is no Devscriptor backend.',
     details: [
       'No code sent to external services',
       'No telemetry or analytics',
@@ -177,7 +177,7 @@ const features = [
   {
     icon: Network,
     title: 'Relationship Mapping',
-    description: 'Understand how your code connects: function calls, type and value uses, inheritance, implementations, members and imports, resolved across files.',
+    description: 'Understand how your code connects: function calls, type and value uses, inheritance, implementations, members and imports, across files. The links are read from the source, and one that could be any of several is marked ambiguous.',
     details: [
       'Function call relationships',
       'Inheritance and implementation',
@@ -190,7 +190,7 @@ const features = [
   {
     icon: GitCompare,
     title: 'Change Impact',
-    description: 'What a change touches, read from git and the graph: the entities it changes, what depends on them, and the tests to run for it.',
+    description: 'What a change touches, read from git and the graph: the entities it changes, what the graph shows depending on them, and the tests among those.',
     details: [
       'Uncommitted changes, a branch or commit, or a range a..b',
       'Each changed line mapped to the innermost entity',

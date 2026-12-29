@@ -38,12 +38,12 @@ const faqs = [
   },
   {
     question: 'Is my code sent to any external service?',
-    answer: 'No. Your code never leaves your machine. Scanning, parsing, indexing, and search make no network calls, all data lives in a local SQLite file, and there is no telemetry, no analytics, and no tracking of any kind. Devscriptor only touches the network to fetch things you ask for: the one-time embedding-model download the first time the model is needed, the LSP server installs you request, and the VS Code extension’s update check when you run it. None transmits your code, and the first two can be pre-staged so the tool runs fully air-gapped. This makes it well suited for proprietary codebases and environments with strict data-security requirements.',
+    answer: 'Not by Devscriptor. Scanning, parsing, indexing, and search make no network calls, all data lives in a local SQLite file, and there is no telemetry, no analytics, and no tracking of any kind. Devscriptor only touches the network to fetch things you ask for: the one-time embedding-model download the first time the model is needed, the LSP server installs you request, and the VS Code extension’s update check when you run it. None transmits your code, and the first two can be pre-staged so the tool runs fully air-gapped. The AI agent you connect is another matter: it sends what it reads, Devscriptor’s answers included, to the model you choose for it. With a model on your own hardware, nothing leaves it.',
     category: 'Security',
   },
   {
     question: 'Does it work with local LLMs?',
-    answer: 'Yes. Devscriptor is an MCP server, not an LLM — it works with any MCP-compatible client, including agents backed by locally hosted models. Because all of Devscriptor’s own analysis runs on your machine, nothing about your code depends on a cloud provider. Your AI client (Claude Desktop, Cursor, Cline, etc.) connects to Devscriptor over stdio and can route to whatever model you choose.',
+    answer: 'Yes. Devscriptor is an MCP server, not an LLM — it works with any MCP-compatible client, including agents backed by locally hosted models. All of Devscriptor’s own analysis runs on your machine and needs no cloud provider. Your AI client (Claude Desktop, Cursor, Cline, etc.) connects to Devscriptor over stdio and can route to whatever model you choose.',
     category: 'Integration',
   },
   {
@@ -58,7 +58,7 @@ const faqs = [
   },
   {
     question: 'What is the Context Graph?',
-    answer: 'Context Graph is an AI memory system that persists across sessions in the same local SQLite database as the code graph. It stores notes using 9 structured types: adr (architecture decisions), standard (coding standards), optimization, failure, practice, reflection, general, file_description, and modification. Notes can be linked to concrete code entities and abstract concepts, and retrieved by keyword, semantic, or hybrid search. A code search names the notes its query matches, so an agent reads the ones that bear on its task. When you return to a project weeks later, your AI recalls the context.',
+    answer: 'Context Graph is an AI memory system that persists across sessions in the same local SQLite database as the code graph. It stores notes using 9 structured types: adr (architecture decisions), standard (coding standards), optimization, failure, practice, reflection, general, file_description, and modification. Notes can be linked to concrete code entities and abstract concepts, and retrieved by keyword, semantic, or hybrid search. A code search names the notes its query matches, so an agent reads the ones that bear on its task. When you return to a project weeks later, your agent can look up what was decided and why.',
     category: 'Features',
   },
   {
@@ -68,7 +68,7 @@ const faqs = [
   },
   {
     question: 'Is it suitable for large codebases?',
-    answer: 'Yes. Devscriptor is built in Rust and uses parallel, gitignore-aware file discovery, parsing on every core in time linear in each file’s size, and a streamed cross-file analysis pass with bounded memory. Incremental scanning (mtime+size+XXH3) and a content-hash embedding cache make re-analysis fast. A scan stays under ~400 MB of memory, and under memory pressure the pipeline slows down instead of failing. Embedding is CPU-bound and takes longest: minutes to an hour or two for a small or medium repository, and it can run in the background, incrementally.',
+    answer: 'Yes, and the first scan takes longer the larger they are. With Devscriptor 1.3.1 on a 12-core machine it took 13 seconds for a project of 18,000 entities, 56 seconds for one of 51,000 and a little over 8 minutes for one of 145,000, with a peak of 170 to 460 MB of memory. After that, incremental scanning (mtime+size+XXH3) reads only the files that changed, and a content-hash cache keeps the embeddings of code that did not. Under memory pressure a scan slows down instead of failing. Embedding is CPU-bound and takes longest: minutes to an hour or two for a small or medium repository, hours for a very large one. It can run in the background, incrementally, and keyword search needs none of it.',
     category: 'Performance',
   },
   {
@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     question: 'Why Rust?',
-    answer: 'Rust provides memory safety without garbage collection, zero-cost abstractions, and predictable performance. Devscriptor leans on that with multi-threaded parsing (scaling to num_cpus), memory-mapped file reading, a pure-Rust ONNX embedding engine (tract) with a RAM- and core-aware auto-tuner, batched WAL-mode SQLite transactions, and content-hash caches that skip redundant work. The result is a fast, low-overhead engine that stays responsive on large codebases while keeping strong safety guarantees.',
+    answer: 'Rust provides memory safety without garbage collection, zero-cost abstractions, and predictable performance. Devscriptor leans on that with multi-threaded parsing (scaling to num_cpus), memory-mapped file reading, a pure-Rust ONNX embedding engine (tract) with a RAM- and core-aware auto-tuner, batched WAL-mode SQLite transactions, and content-hash caches that skip redundant work.',
     category: 'Technical',
   },
   {

@@ -27,7 +27,7 @@ const securityFeatures = [
   {
     icon: Lock,
     title: 'Local-First Analysis',
-    description: 'Scanning, parsing, indexing, and search make no network calls. Your source code and embeddings never leave your machine — there is no Devscriptor backend.',
+    description: 'Scanning, parsing, indexing, and search make no network calls. Devscriptor never sends your source code or its embeddings anywhere — there is no Devscriptor backend.',
     details: [
       'FTS5 keyword and sqlite-vec search run locally',
       'Embeddings computed on-device via pure-Rust ONNX inference (tract)',
@@ -181,13 +181,14 @@ export default function SecurityPage() {
               Security First
             </Badge>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
-              <span className="text-gradient">Your Code Never Leaves</span>
+              <span className="text-gradient">Devscriptor Never Sends</span>
               <br />
-              <span className="text-white">Your Machine</span>
+              <span className="text-white">Your Code Anywhere</span>
             </h1>
             <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-              Privacy-first, local processing. No telemetry, no cloud backend — built for private and
-              proprietary codebases.
+              Local processing, no telemetry, no cloud backend. The AI agent you connect is a program of
+              its own: it sends what it reads, Devscriptor’s answers included, to the model you
+              choose for it. With a local model, nothing leaves your machine.
             </p>
           </div>
         </div>
