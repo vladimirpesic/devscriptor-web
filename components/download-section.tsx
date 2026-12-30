@@ -41,9 +41,10 @@ interface DownloadSectionProps {
 const BLURBS: Record<ProductId, React.ReactNode> = {
   devscriptor: (
     <>
-      Every archive holds one folder with the license and a single <code>devscriptor</code>
-      executable — the CLI, the language-server integration, the Context Graph and the MCP
-      server. AI coding agents start the server with <code>devscriptor mcp</code>.
+      Every archive holds one folder with the license, the license texts of the libraries
+      compiled into it, and a single <code>devscriptor</code> executable — the CLI, the
+      language-server integration, the Context Graph and the MCP server. AI coding agents start
+      the server with <code>devscriptor mcp</code>.
     </>
   ),
   rusta: (

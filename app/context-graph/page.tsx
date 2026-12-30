@@ -21,12 +21,14 @@ import {
   Database,
   Terminal,
   Archive,
+  Share2,
+  ShieldCheck,
 } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Context Graph - Devscriptor',
   description:
-    'Long-term memory for AI coding agents. Persist architectural decisions, standards, and knowledge across sessions with 9 note types, entity/concept links, and hybrid search — in the same local SQLite database.',
+    'Long-term memory for AI coding agents. Persist architectural decisions, standards, and knowledge across sessions with 9 note types, entity/concept links, hybrid search, and notes shared through a folder — in the same local SQLite database.',
 }
 
 interface NoteType {
@@ -59,8 +61,10 @@ const noteFields = [
   { name: 'status', desc: 'active, superseded, or archived (new notes are active)' },
   { name: 'tags', desc: 'Optional list of strings' },
   { name: 'created_at / updated_at', desc: 'Timestamps, set automatically' },
-  { name: 'effective_from / until', desc: 'Optional validity window' },
+  { name: 'effective_from / effective_until', desc: 'Optional validity window' },
   { name: 'structured_data / metadata', desc: 'Optional JSON blobs' },
+  { name: 'project', desc: 'The project the note is of, set automatically' },
+  { name: 'uid', desc: 'An id that is the same wherever the note is shared' },
 ]
 
 const keyFeatures = [
@@ -82,7 +86,17 @@ const keyFeatures = [
   {
     icon: Archive,
     title: 'Pruning, Previewed First',
-    description: 'Pruning archives the active notes not updated within a window (90 days by default), and deletes those left archived for more than twice it; max_notes caps the active notes kept. prune_context only previews until you pass dry_run: false.',
+    description: 'Pruning archives the active notes not updated within a window (90 days by default), and deletes those left archived for more than twice it; max_notes caps the active notes kept. prune_context only previews until you pass dry_run: false. With shared notes, pruning archives and deletes them for everyone who shares them, so agree on who does it.',
+  },
+  {
+    icon: Share2,
+    title: 'Shared Through a Folder',
+    description: 'devscriptor context share writes a project’s notes to a folder everyone reaches — .devscriptor/notes in the repository by default, a network drive, or a folder a file synchronizer keeps in step. Notes are merged column by column by the built-in sqlite-sync extension: no server, no account, no network call.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Notes You Approve',
+    description: 'Notes that come with a cloned repository are not used, and no answer quotes them, until you approve the folder with devscriptor context share — which shows their titles and asks. The approval is kept outside every repository, and no MCP tool can give it.',
   },
 ]
 
@@ -133,7 +147,7 @@ const mcpTools = [
   },
   {
     name: 'get_context_statistics',
-    description: 'Totals, counts by type, and average priority.',
+    description: 'Totals, counts by type, average priority, and the folders notes are shared through (shared_through, with any problems).',
     example: `{}`,
   },
 ]
@@ -147,6 +161,9 @@ const cliSubcommands = [
   { cmd: 'context prune', desc: 'Archive notes not updated in N days, and delete those archived for twice that (--max-age-days, --dry-run)' },
   { cmd: 'context entity', desc: 'List notes linked to a given entity type' },
   { cmd: 'context concept', desc: 'List notes linked to a concept' },
+  { cmd: 'context share [<FOLDER>]', desc: 'Share a project’s notes through a folder (.devscriptor/notes in the project by default). Shows notes the folder holds and asks before using them; --dry-run only shows them, --yes answers in advance, --all shares notes that name no project' },
+  { cmd: 'context unshare [<FOLDER or DIR>]', desc: 'Stop sharing notes through a folder, or a project’s notes. Every note stays where it is' },
+  { cmd: 'context sync', desc: 'Exchange shared notes now, and say what that did; fails if a folder cannot be used' },
 ]
 
 function NoteTypeCard({ noteType }: { noteType: NoteType }) {
@@ -284,9 +301,9 @@ export default function ContextGraphPage() {
               <Badge className="mb-4 bg-blue-500/20 text-blue-300 border-blue-500/30">Note Anatomy</Badge>
               <h2 className="text-3xl font-bold text-white mb-4">One Shared Schema</h2>
               <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-                Five tables hold the notes: the notes themselves, an FTS5 index, their entity and
-                concept links, and their embeddings for semantic search — created automatically with
-                the database.
+                Six tables back the Context Graph: the notes themselves, an FTS5 index over them,
+                their entity and concept links, their embeddings for semantic search, and the
+                folders they are shared through — created automatically with the database.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -330,6 +347,181 @@ export default function ContextGraphPage() {
         </div>
       </section>
 
+      {/* Sharing Notes (sqlite-sync) */}
+      <section className="py-16 border-t border-slate-900">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-10">
+              <Badge className="mb-4 bg-purple-500/20 text-purple-300 border-purple-500/30">
+                <Share2 className="w-3 h-3 mr-1" />
+                Shared Through a Folder
+              </Badge>
+              <h2 className="text-3xl font-bold text-white mb-4">
+                Notes a Team Shares, Merged by sqlite-sync
+              </h2>
+              <p className="text-lg text-slate-400 max-w-3xl mx-auto">
+                A team — or one person with several machines — can work with the same notes.
+                Devscriptor shares them through a folder everyone reaches: in the repository
+                (.devscriptor/notes by default), on a network drive, or in one a file synchronizer
+                keeps in step (Syncthing, Nextcloud, Dropbox, …). It needs no server or account and
+                makes no network call: it reads and writes files in that folder. The merge is{' '}
+                <span className="text-slate-300">sqlite-sync</span>, an SQLite extension for
+                conflict-free replicated tables, built into Devscriptor from vendored sources
+                (crates/sqlite-sync) without its network part.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card className="bg-slate-900/50 border-slate-800">
+                <CardHeader>
+                  <CardTitle className="text-lg text-white">Commands</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <pre tabIndex={0} className="overflow-x-auto rounded-lg bg-slate-950 p-3 text-xs font-mono text-slate-300 border border-slate-800">
+                    <code>{`# In the project, once on each machine
+devscriptor context share
+# or through a folder of your choice
+devscriptor context share /mnt/team/shop-notes
+# exchange now — before a commit, after a pull
+devscriptor context sync
+# stop sharing; every note stays where it is
+devscriptor context unshare`}</code>
+                  </pre>
+                  <p className="mt-4 text-sm text-slate-400">
+                    Once a project is shared, the other <code className="text-slate-300">context</code>{' '}
+                    commands and the MCP tools exchange notes as they read and write: before they
+                    answer, and after they change anything. A tool looks at the folder at most every
+                    10 seconds and waits for it at most 2, so a slow drive does not hold up an agent.
+                    No MCP tool shares anything.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-slate-900/50 border-slate-800">
+                <CardHeader>
+                  <CardTitle className="text-lg text-white">What Is Shared</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-2 text-sm text-slate-400">
+                  <p>
+                    <span className="text-slate-300">The notes of one project</span>, with their
+                    links, in every status. A database can hold several projects, and each is shared,
+                    or not, on its own.
+                  </p>
+                  <p>
+                    <span className="text-slate-300">File paths relative to the project</span>, so a
+                    link leads to the right file in everyone’s checkout.
+                  </p>
+                  <p>
+                    <span className="text-slate-300">Not the code index or embeddings</span>: each
+                    machine indexes its own checkout, and a note that arrives is embedded when a
+                    semantic search needs it.
+                  </p>
+                  <p>
+                    Said once for the machine in{' '}
+                    <code className="text-slate-300">&lt;config&gt;/devscriptor/shared-notes.json</code>:
+                    every database that holds the project follows it, among them the MCP server’s{' '}
+                    <code className="text-slate-300">default.db</code>. <code className="text-slate-300">share</code>,{' '}
+                    <code className="text-slate-300">unshare</code> and{' '}
+                    <code className="text-slate-300">sync</code> cover both databases and need neither
+                    to exist.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-slate-900/50 border-slate-800">
+                <CardHeader>
+                  <CardTitle className="text-lg text-white">What Happens to Changes</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-2 text-sm text-slate-400">
+                  <p>
+                    <span className="text-slate-300">Each column is merged by itself</span>: one
+                    person raises a note’s priority, another archives it, and both hold.
+                  </p>
+                  <p>
+                    Of two changes to the same column, one takes the place of the other — the same
+                    one on every machine.
+                  </p>
+                  <p>
+                    <span className="text-slate-300">A note deleted anywhere is deleted everywhere</span>, by{' '}
+                    <code className="text-slate-300">delete</code> as by{' '}
+                    <code className="text-slate-300">prune</code>; pruning archives and deletes the
+                    notes of all who share them, so agree on who does it.
+                  </p>
+                  <p>
+                    Every copy ends with the same notes, in whatever order the files arrive. A
+                    database restored from a backup, or copied to another machine, deletes nothing:
+                    it is recognized, and reads the shared notes anew. So does a checkout of another
+                    commit: notes the folder does not have stay in the database, and the machine
+                    writes its own to the folder again.
+                  </p>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-slate-900/50 border-slate-800">
+                <CardHeader>
+                  <CardTitle className="text-lg text-white">How sqlite-sync Does It</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-2 text-sm text-slate-400">
+                  <p>
+                    The extension is built from its vendored sources, without the part that talks to
+                    a server: <span className="text-slate-300">what carries the payloads is the folder</span>.
+                  </p>
+                  <p>
+                    It works on a <span className="text-slate-300">copy of the shared notes</span>,
+                    a small database beside the index (
+                    <code className="text-slate-300">devscriptor.db-notes-&lt;id&gt;</code>), so the
+                    index itself stays an ordinary one.
+                  </p>
+                  <p>
+                    In the folder, <code className="text-slate-300">devscriptor-notes.json</code>{' '}
+                    marks it as one of shared notes, and each copy writes in a directory of its own.
+                    A file <code className="text-slate-300">&lt;from&gt;-&lt;to&gt;-&lt;hash&gt;.notes</code>{' '}
+                    holds the changes between two versions of the copy and is never modified, so
+                    neither Git nor a file synchronizer ever has two versions of one to merge; a copy
+                    with 16 files writes one in their place.
+                  </p>
+                  <p>
+                    <code className="text-slate-300">get_context_statistics</code> reports each shared
+                    folder as <code className="text-slate-300">shared_through[]</code>,{' '}
+                    <code className="text-slate-300">{'{folder, projects, problems}'}</code> — the
+                    problems being what kept the last exchange from being complete.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="mt-6 flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-5">
+              <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-400" />
+              <div className="space-y-2 text-sm text-slate-300">
+                <p>
+                  <span className="font-medium text-white">
+                    Notes that come with a repository are not used until you approve them.
+                  </span>{' '}
+                  The <code className="text-slate-300">context</code> commands say on stderr that
+                  they are there, and <code className="text-slate-300">search_context</code>,{' '}
+                  <code className="text-slate-300">get_related_context</code> and{' '}
+                  <code className="text-slate-300">get_context_statistics</code> in a{' '}
+                  <code className="text-slate-300">notice</code> that quotes none of them.{' '}
+                  <code className="text-slate-300">devscriptor context share</code> shows their
+                  titles and asks, and <code className="text-slate-300">--dry-run</code> shows the
+                  notes whole and shares nothing. No MCP tool can approve them, and control
+                  characters are shown spelled out (<code className="text-slate-300">{'\\u{202e}'}</code>),
+                  so what you read is what an agent would.
+                </p>
+                <p>
+                  <span className="font-medium text-white">
+                    Whoever can write to the folder can add, change and delete notes
+                  </span>
+                  , and agents read them as knowledge about the project: share only with people you
+                  trust with the code. The files are not encrypted, and approval is given to the
+                  folder — notes that arrive later with a pull or a checkout are used too.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* MCP Tools */}
       <section className="py-16 border-t border-slate-900">
         <div className="container mx-auto px-4">
@@ -364,7 +556,7 @@ export default function ContextGraphPage() {
               </Badge>
               <h2 className="text-3xl font-bold text-white mb-4">devscriptor context</h2>
               <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-                The same Context Graph is available from the command line.
+                The same Context Graph is available from the command line — sharing included.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

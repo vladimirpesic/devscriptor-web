@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { LearnMoreButton } from '@/components/learn-more-button'
-import { Brain, FileText, Link2, RefreshCw } from 'lucide-react'
+import { Brain, FileText, Link2, RefreshCw, Share2 } from 'lucide-react'
 
 const noteTypes = [
   { type: 'adr', title: 'Architecture Decisions', color: 'from-blue-500 to-cyan-500' },
@@ -33,6 +33,11 @@ const features = [
     icon: RefreshCw,
     title: 'Keyword, Semantic & Hybrid Search',
     description: 'Retrieve notes by keyword, vector similarity, or RRF-fused hybrid search with type & priority filters.',
+  },
+  {
+    icon: Share2,
+    title: 'Shared Through a Folder',
+    description: 'Share a project’s notes with devscriptor context share — in the repository, a network drive or a synced folder — merged column by column by the built-in sqlite-sync extension: no server, no network call.',
   },
 ]
 
@@ -73,7 +78,8 @@ export function ContextGraph() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="text-lg text-slate-400 mb-6"
           >
-            Long-term memory system that persists knowledge across AI sessions with 9 structured note types
+            Long-term memory system that persists knowledge across AI sessions with 9 structured note
+            types — shared through a folder when a team wants the same memory
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -86,7 +92,7 @@ export function ContextGraph() {
         </div>
 
         {/* Features */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
           {features.map((feature, index) => (
             <motion.div
               key={index}

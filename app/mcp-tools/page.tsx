@@ -82,10 +82,10 @@ const coreTools = {
   "name": "parse_file",
   "file_path": "src/parser.rs"
 }` },
-    { name: 'get_relationships', description: 'What an entity is linked to — calls, uses, supertypes, members — with where each end is and the lines a call is made on' },
+    { name: 'get_relationships', description: 'What an entity is linked to — calls, uses, supertypes, members — with where each end is and the lines a call is made on; an edge that could be any of several equally good definitions is marked ambiguous' },
   ],
   impact: [
-    { name: 'get_change_impact', description: 'What a change touches, read from git — the uncommitted changes by default, or against a revision, or a range a..b: the entities it changes, what the graph shows depending on them up to depth relationships away, and the tests among those', params: `{
+    { name: 'get_change_impact', description: 'What a change touches, read from git — the uncommitted changes by default, or against a revision, or a range a..b: the entities it changes, what the graph shows depending on them up to depth relationships away, and the tests among those; a dependent that only may depend is marked ambiguous', params: `{
   "path": "/path/to/project",
   "base": "main",
   "depth": 3
@@ -96,7 +96,7 @@ const coreTools = {
     { name: 'search_context', description: 'Search notes: keyword, semantic or hybrid, with type, status and priority filters' },
     { name: 'get_related_context', description: 'Notes linked to an entity: by its type, optionally narrowed by name and file' },
     { name: 'prune_context', description: 'Archive old or surplus notes, and delete long-archived ones (a dry run by default)' },
-    { name: 'get_context_statistics', description: 'Context Graph statistics' },
+    { name: 'get_context_statistics', description: 'Context Graph statistics: totals, counts by type, average priority, and the folders notes are shared through (shared_through, with any problems)' },
   ],
   fileContext: [
     { name: 'describe_file', description: "Describe a file's contents: its entities and a numbered excerpt" },
@@ -420,7 +420,11 @@ export default function MCPToolsPage() {
                   <code className="text-slate-300">devscriptor.yaml</code>. One index can hold
                   several projects: the analyses of the whole index take the workspace&apos;s. An
                   answer says when the workspace is not indexed, and a search names the Context
-                  Graph notes its query matches.
+                  Graph notes its query matches. Notes can be shared through a folder with{' '}
+                  <code className="text-slate-300">devscriptor context share</code> — no tool does
+                  that — and the tools that read them exchange the others’ notes as they answer;
+                  notes a repository brings are reported in a <code className="text-slate-300">notice</code>{' '}
+                  until you approve them.
                 </p>
                 {coreSections.map((section) => (
                   <CategorySection key={section.key} title={section.title} category={section.key} tools={section.tools} />

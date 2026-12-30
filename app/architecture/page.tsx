@@ -25,6 +25,8 @@ import {
   RefreshCw,
   CheckCircle2,
   Activity,
+  Share2,
+  Shield,
 } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -43,7 +45,7 @@ const modules = [
     bgColor: 'bg-orange-500/10',
     description: 'The heart of Devscriptor. Handles parsing, analysis, storage, and embeddings.',
     components: [
-      { icon: Code2, name: 'Parser', desc: '26 Tree-sitter Grammars', detail: 'A grammar of its own for every language' },
+      { icon: Code2, name: 'Parser', desc: '26 Tree-sitter Grammars', detail: 'A grammar of its own for every language — VB.NET’s in crates/vb-grammar' },
       { icon: GitBranch, name: 'File Scanner', desc: 'ignore crate', detail: 'Parallel, gitignore-aware discovery (ripgrep engine)' },
       { icon: ListFilter, name: 'Incremental', desc: 'mtime+size+XXH3', detail: 'Fast-path re-scans of only the files that changed' },
       { icon: Database, name: 'Database', desc: 'SQLite + FTS5 + vec0', detail: 'Single-file graph with FTS5 keyword and sqlite-vec search' },
@@ -98,12 +100,39 @@ const modules = [
       { icon: Workflow, name: 'mcp · serve', desc: 'MCP server', detail: 'The stdio proxy agents start, and the workspace’s shared server' },
     ],
   },
+  {
+    id: 'sqlite-sync',
+    name: 'Shared Notes Module',
+    path: 'crates/sqlite-sync',
+    icon: Share2,
+    color: 'from-pink-500 to-rose-500',
+    bgColor: 'bg-pink-500/10',
+    description: 'The sqlite-sync extension, built into the binary: conflict-free merges for Context Graph notes shared through a folder.',
+    components: [
+      { icon: Database, name: 'sqlite-sync', desc: 'Vendored, 1.2.4', detail: 'Built from the sources in crates/sqlite-sync/vendor without its network part; added to one connection only — the copy of shared notes, never the index' },
+      { icon: RefreshCw, name: 'Merging', desc: 'Column by column', detail: 'Changes between versions of the copy travel as immutable files in the shared folder; every copy ends with the same notes, in whatever order they arrive' },
+      { icon: Shield, name: 'Approval', desc: 'Per machine', detail: 'Notes a repository brings in .devscriptor/notes wait until devscriptor context share approves the folder; shared-notes.json is kept outside every repository' },
+    ],
+  },
+  {
+    id: 'vb-grammar',
+    name: 'VB.NET Grammar Module',
+    path: 'crates/vb-grammar',
+    icon: Code2,
+    color: 'from-sky-500 to-blue-500',
+    bgColor: 'bg-sky-500/10',
+    description: 'Devscriptor’s own tree-sitter grammar for VB.NET, in place of the published one.',
+    components: [
+      { icon: Code2, name: 'Grammar', desc: 'Reads declarations as written', detail: 'The published grammar read 5 of the 73 files of Microsoft’s Visual Basic library without an error; this one reads all 73 and 1,656 of the 1,672 in Roslyn’s' },
+      { icon: Cpu, name: 'Built into core', desc: 'One unsafe block', detail: 'The grammar’s language pointer is the one unsafe block the crate holds' },
+    ],
+  },
 ]
 
 // Technology stack
 const techStack = [
-  { category: 'Parsing', items: ['tree-sitter 0.27', '26 grammars (27 with TSX)', 'Each file read once, size-capped'] },
-  { category: 'Database', items: ['rusqlite 0.41 (bundled SQLite 3.54)', 'sqlite-vec 0.1.9 — FLOAT[768]', 'FTS5 code-aware tokenizer', 'r2d2 0.8 connection pool'] },
+  { category: 'Parsing', items: ['tree-sitter 0.27', '26 grammars (27 parsers with TSX)', 'VB.NET’s grammar in crates/vb-grammar', 'Each file read once, size-capped'] },
+  { category: 'Database', items: ['rusqlite 0.41 (bundled SQLite 3.54)', 'sqlite-vec 0.1.9 — FLOAT[768]', 'sqlite-sync 1.2.4 — shared notes, merged column by column', 'FTS5 code-aware tokenizer', 'r2d2 0.8 connection pool'] },
   { category: 'Embeddings', items: ['jinaai/jina-embeddings-v2-base-code', 'tract-onnx 0.23 (pure-Rust ONNX inference)', 'Shared model, RAM-aware concurrency, no API keys'] },
   { category: 'Async Runtime', items: ['Tokio 1.x', 'ignore 0.4 (ripgrep engine)', 'reqwest 0.13 with rustls (model + LSP downloads)'] },
   { category: 'MCP Protocol', items: ['rmcp SDK 3.9', 'JSON-RPC over stdio', 'One shared server per workspace'] },
@@ -317,7 +346,7 @@ export default function ArchitecturePage() {
               </Badge>
               <h2 className="text-3xl font-bold text-white mb-4">Module Architecture</h2>
               <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-                Four crates organized by responsibility, built into the one devscriptor executable.
+                Six crates organized by responsibility, built into the one devscriptor executable.
               </p>
             </div>
             
@@ -487,6 +516,20 @@ export default function ArchitecturePage() {
                         <span className="font-semibold text-emerald-300">crates/cli</span>
                       </div>
                       <p className="text-sm text-slate-400">Commands · Interface</p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-pink-500/10 border border-pink-500/30 text-center md:col-span-2 lg:col-span-1">
+                      <div className="flex items-center justify-center gap-2 mb-2">
+                        <Share2 className="w-5 h-5 text-pink-400" />
+                        <span className="font-semibold text-pink-300">crates/sqlite-sync</span>
+                      </div>
+                      <p className="text-sm text-slate-400">Shared notes merge · sqlite-sync</p>
+                    </div>
+                    <div className="p-4 rounded-xl bg-sky-500/10 border border-sky-500/30 text-center">
+                      <div className="flex items-center justify-center gap-2 mb-2">
+                        <Code2 className="w-5 h-5 text-sky-400" />
+                        <span className="font-semibold text-sky-300">crates/vb-grammar</span>
+                      </div>
+                      <p className="text-sm text-slate-400">VB.NET grammar</p>
                     </div>
                   </div>
                   

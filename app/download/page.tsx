@@ -240,7 +240,8 @@ export default function DownloadPage() {
             <div>
               <h2 className="text-2xl font-bold text-white">Install Devscriptor from the archive</h2>
               <p className="mt-2 text-sm text-slate-400">
-                Every archive holds one folder with the license and a single executable —{' '}
+                Every archive holds one folder with the license, the license texts of the libraries
+                compiled into it, and a single executable —{' '}
                 <code className="text-slate-300">devscriptor</code> — bundling the CLI, the
                 language-server integration, the Context Graph and the MCP server. Agents start the
                 server with <code className="text-slate-300">devscriptor mcp</code>.
@@ -254,8 +255,8 @@ export default function DownloadPage() {
                 <Github className="h-4 w-4" /> Or build from source
               </h3>
               <p className="mt-2 text-sm text-slate-400">
-                With Rust 1.95 or newer and a C compiler (the tree-sitter grammars and the bundled
-                SQLite are C):
+                With Rust 1.95 or newer and a C compiler (the tree-sitter grammars, the bundled
+                SQLite and sqlite-sync are C):
               </p>
               <pre tabIndex={0} className="mt-3 overflow-x-auto rounded bg-slate-900 p-3 text-xs text-slate-300 sm:text-sm">
                 <code>{`git clone ${repoUrl('devscriptor')}.git && cd devscriptor

@@ -213,8 +213,10 @@ export default function LanguagesPage() {
           <div className="max-w-2xl mx-auto text-center">
             <p className="text-sm text-slate-400">
               Built on Tree-sitter 0.27, an incremental parsing library. The TypeScript
-              grammar covers both TypeScript and TSX, so 26 crates wire 27 grammars in total: every
-              language has a grammar of its own.
+              grammar covers both TypeScript and TSX, so 26 grammar crates wire 27 parsers in
+              total: every language has a grammar of its own — VB.NET’s is Devscriptor’s own, in
+              crates/vb-grammar, which reads all 73 files of Microsoft’s Visual Basic library
+              without an error.
             </p>
             <p className="text-sm text-slate-400 mt-4">
               Markdown is indexed too, a heading section at a time rather than through a

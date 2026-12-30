@@ -44,8 +44,8 @@ const indexCommands: Command[] = [
       { flag: '--incremental', description: 'Skip unchanged files (mtime+size+hash manifest)' },
       { flag: '--embed', description: 'Embed inline after scanning (needs ~4 GB free RAM; skipped when short)' },
       { flag: '--skip-embeddings', description: 'Skip embeddings even with --embed (useful in CI)' },
-      { flag: '--bulk-load', description: 'Rebuild FTS5 at the end: faster for fresh full scans, unsafe for incremental' },
-      { flag: '--metrics', description: 'Print entity/language distribution, cache-hit rate and peak RSS' },
+      { flag: '--bulk-load', description: 'Rebuild the full-text index once the files are stored, instead of following each change: faster when much of an index is scanned again (a first scan always does)' },
+      { flag: '--metrics', description: 'Print entity/language distribution, the share of vectors that came from the embedding cache, and peak resident memory (Linux only)' },
     ],
     examples: [
       'devscriptor scan ./my-project',
@@ -164,7 +164,7 @@ const analysisCommands: Command[] = [
     options: [
       { flag: '-e, --entity <NAME>', description: 'The entity to start from' },
       { flag: '-f, --format <FMT>', description: 'text (default), json, dot, or mermaid' },
-      { flag: '-m, --max-depth <N>', description: 'Traversal depth (default 3)' },
+      { flag: '-m, --max-depth <N>', description: 'Traversal depth (default 3, at most 20)' },
       { flag: '--direction <DIR>', description: 'both (default), incoming, or outgoing' },
     ],
     examples: ['devscriptor call-graph -e main -f mermaid -m 3'],
@@ -266,7 +266,7 @@ const utilityCommands: Command[] = [
   {
     name: 'clean',
     usage: 'clean',
-    description: 'Remove the database file, with its -wal and -shm files (the model cache is untouched).',
+    description: 'Remove the database file, with its -wal and -shm files and its copies of shared notes (the model cache is untouched).',
     options: [],
     examples: ['devscriptor clean'],
   },
@@ -301,11 +301,13 @@ const utilityCommands: Command[] = [
   {
     name: 'context',
     usage: 'context <SUBCOMMAND>',
-    description: 'Manage the Context Graph: add, list, search, show, delete, prune, entity, concept.',
+    description: 'Manage the Context Graph: add, list, search, show, delete, prune, entity, concept — and share, unshare and sync notes through a folder.',
     options: [],
     examples: [
       'devscriptor context add -t "Use rustls" -c "..." -n adr',
       'devscriptor context search "auth"',
+      'devscriptor context share   # through .devscriptor/notes in the repository',
+      'devscriptor context sync',
     ],
   },
   {

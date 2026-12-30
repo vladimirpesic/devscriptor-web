@@ -205,7 +205,7 @@ export function getInstallInstructions(asset: ReleaseAsset): string[] {
         `(Get-FileHash -Algorithm SHA256 "${asset.name}").Hash.ToLower()`,
         `Get-Content "${asset.name}.sha256"`,
         ``,
-        `# Extract: one folder holding ${bin}.exe and the LICENSE`,
+        `# Extract: one folder holding ${bin}.exe${asset.product === 'devscriptor' ? ', the LICENSE and THIRD-PARTY-LICENSES.txt' : ' and the LICENSE'}`,
         `Expand-Archive -Path "${asset.name}" -DestinationPath "$env:LOCALAPPDATA\\Programs"`,
         ``,
         `# Add it to your user PATH, and to this session`,

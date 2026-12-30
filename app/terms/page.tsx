@@ -213,8 +213,12 @@ export default function LicensePage() {
                 <code className="text-slate-300">jinaai/jina-embeddings-v2-base-code</code>{' '}
                 (Apache-2.0), and the language servers you ask it to install. Each language-server
                 archive on the Devscriptor mirror carries its server&apos;s license files in a{' '}
-                <code className="text-slate-300">LICENSES/</code> folder. The models Rusta talks to
-                belong to their vendors, under the terms of your account with them.
+                <code className="text-slate-300">LICENSES/</code> folder. Devscriptor&apos;s
+                executable is built from open-source libraries, each under its own license, and its
+                release archives carry their license texts in{' '}
+                <code className="text-slate-300">THIRD-PARTY-LICENSES.txt</code> beside the{' '}
+                <code className="text-slate-300">LICENSE</code>. The models Rusta talks to belong to
+                their vendors, under the terms of your account with them.
               </p>
             </div>
 
