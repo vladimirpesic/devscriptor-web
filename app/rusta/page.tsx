@@ -311,7 +311,10 @@ const vendors: Vendor[] = [
       <>
         <code className="text-slate-300">--provider kimi</code>, the default. Kimi sells its models
         twice — a Coding Plan subscription and pay-per-token credits — at separate doors, and names
-        them differently at each: the billing picks the door, and with it the model.
+        them differently at each: the billing picks the door, and with it the model.{' '}
+        <code className="text-slate-300">kimi-for-coding</code> and{' '}
+        <code className="text-slate-300">kimi-for-coding-highspeed</code> retire on January 12,
+        2027; k3.2-flash takes their place.
       </>
     ),
     facts: [
@@ -352,7 +355,7 @@ const vendors: Vendor[] = [
       },
       {
         title: 'Pay-per-token models',
-        note: 'kimi-k3.2-flash is the default, with all five effort levels. All of them take images and video; media goes through Kimi’s Files API on both endpoints, and a request takes at most 500 seconds of video.',
+        note: 'kimi-k3.2-flash is the default, with all five effort levels. All of them take images and video; media goes through Kimi’s Files API on both endpoints, and a request takes at most 500 seconds of video. The platform’s K2 models (kimi-k2.7-code, kimi-k2.7-code-highspeed, kimi-k2.6) retire by the end of December 2026; Rusta names their replacement, kimi-k3.2-flash, when one runs.',
         head: ['Model id', 'Context', 'Thinking', 'Effort (default)', 'Dynamic tools'],
         rows: [
           ['kimi-k3.2-flash (default)', '1,048,576', 'always', 'low / medium / high / xhigh / max (high)', 'yes'],
