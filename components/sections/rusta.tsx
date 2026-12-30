@@ -24,7 +24,7 @@ const pillars = [
   {
     icon: Sparkles,
     title: 'Kimi, GLM and DeepSeek, natively',
-    desc: 'Defaults to each vendor’s coding model — kimi-for-coding (K2.8 Preview), glm-5.4 on GLM’s Coding Plan (glm-5.3 per token), deepseek-flash — and runs K3.1 Pro and the rest with --model. Each model’s window, input and effort levels come from the vendor’s live model list, so a new model needs no update.',
+    desc: 'Defaults to each vendor’s coding model — Kimi K3.2 Flash, GLM-5.4, DeepSeek Flash — and runs K3.1 Pro and the rest with --model. Each model’s window, input and effort levels come from the vendor’s live model list, so a new model needs no update.',
   },
   {
     icon: Brain,

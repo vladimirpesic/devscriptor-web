@@ -36,6 +36,7 @@ import {
   Ruler,
   Scissors,
   Server,
+  Settings,
   ShieldCheck,
   Sparkles,
   Target,
@@ -95,7 +96,7 @@ const preservedThinking = [
   { field: 'Disabled', kimi: 'field omitted', glm: 'true', deepseek: '—' },
   {
     field: 'Sent to',
-    kimi: 'kimi-for-coding*, the Kimi Code k ids, kimi-k2.6 and newer',
+    kimi: 'kimi-for-coding*, the Kimi Code k ids, and the platform’s K3 series',
     glm: 'every thinking model',
     deepseek: 'every model',
   },
@@ -117,7 +118,17 @@ const harness = [
   {
     icon: Brain,
     title: 'Compaction that summarizes',
-    desc: 'Past 90 % of the model’s window — 786,432 tokens on DeepSeek, which keeps 256K for output — the model writes a handoff summary: goals and constraints, decisions, commands run and files changed, what is still unknown, and the plan. Your oldest and most recent messages stay verbatim, with the live todo list and a pointer to the replaced lines in the records, and the files the agent was working with come back as they are now — up to five — so it need not read them again. The conversation is measured as the model counts it: each reply’s token count calibrates Rusta’s estimates. A context overrun the provider reports, Z.AI’s 1261 included, takes the same path. /context shows what the next request holds, part by part, against the window, and how far it is from that point.',
+    desc: 'Past 90 % of the model’s window — or whatever share compaction_threshold sets — the model writes a handoff summary: goals and constraints, decisions, commands run and files changed, what is still unknown, and the plan. Your oldest and most recent messages stay verbatim, the latest step keeps its tool results the model has not read yet, with the live todo list and a pointer to the replaced lines in the records, and the files the agent was working with come back as they are now — up to five — so it need not read them again. A reply that calls tools is not taken for the summary. The conversation is measured as the model counts it: each reply’s token count calibrates Rusta’s estimates. A context overrun the provider reports, Z.AI’s 1261 included, takes the same path. /context shows what the next request holds, part by part, against the window, and how far it is from that point.',
+  },
+  {
+    icon: Settings,
+    title: 'Tools, skills and effort under your hand',
+    desc: '[tools] disabled switches tools off by name or MCP glob (mcp__github__*, or RUSTA_TOOLS_DISABLED), and a call to one is refused with the setting named; [[skills.config]] turns a skill off by name or file without touching it. /effort shows the session’s reasoning effort and changes it — in a session that has begun only after confirmation, since effort is part of the prompt cache key, offering /new or /compact first.',
+  },
+  {
+    icon: Server,
+    title: 'MCP that recovers',
+    desc: 'A server whose connection drops stays on offer while it is made again, and a server that keeps crashing is started ever less often; a call lost with the connection is repeated only where a second one does no harm. A slow server joins the middle of a turn, config changes apply without a restart, one message may be 32 MiB, and a spawned server runs in a process group of its own, ended with what it started.',
   },
   {
     icon: Repeat,
@@ -137,7 +148,7 @@ const harness = [
   {
     icon: Network,
     title: 'Sub-agents and swarms',
-    desc: 'agent delegates to a sub-agent, and agent_swarm runs many at once — only when you ask for delegation, and swarms only in swarm mode, which you turn on. Delegation nests one level unless max_subagent_depth raises it. Each sub-agent keeps an agent_id and its records, so one that stopped, failed or ran past its deadline can be resumed, and its result hands back its last message: the work it did not finish is not lost.',
+    desc: 'agent delegates to a sub-agent, and agent_swarm runs many at once — only when you ask for delegation (a rule of its own for K3.1 Pro, which also gets K3.2 Flash sub-agents), and swarms only in swarm mode, which you turn on. A swarm’s first member starts alone so the others hit its prompt cache. Delegation nests one level unless max_subagent_depth raises it. Each sub-agent keeps an agent_id and its records, so one that stopped, failed or ran past its deadline can be resumed, and its result hands back its last message: the work it did not finish is not lost.',
   },
   {
     icon: GitFork,
@@ -192,7 +203,7 @@ const harness = [
   {
     icon: Boxes,
     title: 'Background work and scheduling',
-    desc: 'Background commands and sub-agents outlive the step that started them: task_list, task_output and task_stop manage them, and wait_for blocks inside the turn until one finishes. cron_create schedules a prompt, re-injected into this session when it is idle.',
+    desc: 'Background commands and sub-agents outlive the step that started them: task_list, task_output and task_stop manage them, and wait_for blocks inside the turn until one finishes. Background commands have no time limit, and their completion notice carries short output. What commands left running (server &, nohup children) ends when Rusta exits unless keep_processes_on_exit says otherwise. cron_create schedules a prompt, re-injected into this session when it is idle.',
   },
   {
     icon: Scissors,
@@ -202,7 +213,7 @@ const harness = [
   {
     icon: Webhook,
     title: 'Hooks',
-    desc: 'Run your own commands on session, turn and tool events — PreToolUse, UserPromptSubmit and Stop can block. A hook’s output can also give the model context, rewrite a call’s arguments before they are checked, or replace a call’s result. Hooks live in your own config only, and fail open, so a broken script never blocks work.',
+    desc: 'Run your own commands on session, turn and tool events — PreToolUse, UserPromptSubmit and Stop can block. A hook’s output can also give the model context, rewrite a call’s arguments before they are checked, or replace a call’s result. Events an agent triggers carry its agent_id ("main", or a sub-agent’s own), so a hook can tell concurrent agents apart. Hooks live in your own config only, and fail open, so a broken script never blocks work.',
   },
   {
     icon: Sparkles,
@@ -212,12 +223,12 @@ const harness = [
   {
     icon: Terminal,
     title: 'Headless, REPL and sessions',
-    desc: 'Headless (-p) for scripts and CI, with --stream-json events, and an interactive REPL; a terminal UI builds with --features tui. A -p --yes run, with nobody to answer, is not offered the tools that ask you questions. Sessions are JSONL records, yours alone on disk and written by one process at a time. --resume continues the last conversation with the system prompt it was sent, so the prompt cache still serves it; rusta fork copies a session, and rusta export packs one into a ZIP archive.',
+    desc: 'Headless (-p) for scripts and CI, with --stream-json events, and an interactive REPL; a terminal UI builds with --features tui. A -p --yes run, with nobody to answer, is not offered the tools that ask you questions. A headless run’s exit code names an unfinished goal — 3 blocked, 6 active or paused, 4 when another process holds the session — and a closed pipe ends the run quietly. Sessions are JSONL records, yours alone on disk and written by one process at a time. --resume continues the last conversation with the system prompt it was sent, so the prompt cache still serves it; rusta fork copies a session, and rusta export packs one into a ZIP archive.',
   },
   {
     icon: Coins,
     title: 'What a session costs',
-    desc: '/usage shows the session’s input and output tokens, its sub-agents’ included, how much the prompt cache served, and the cost — at DeepSeek’s published prices, peak hours included, at Z.AI’s pay-per-token GLM prices, or at the [prices] you configure for any other model. It then shows what the account has left: a Coding Plan’s usage windows, or the balance on DeepSeek and Kimi’s platform. A prompt cache that keeps missing is reported once, so a request that pays full price again and again does not go unnoticed.',
+    desc: '/usage shows the session’s input and output tokens, its sub-agents’ included, how much the prompt cache served, and the cost — at DeepSeek’s published prices, peak hours included, at Z.AI’s pay-per-token GLM prices and Kimi’s platform prices, or at the [prices] you configure for any other model. It then shows what the account has left: a Coding Plan’s usage windows, or the balance on DeepSeek and Kimi’s platform. A prompt cache that keeps missing is reported once, so a request that pays full price again and again does not go unnoticed; the REPL and the TUI warn when a long idle expired the cache, and idle_compaction (experimental, TUI only) compacts a large conversation just before its cache ends.',
   },
 ]
 
@@ -238,10 +249,10 @@ const builtinTools = [
 
 // ── Every provider ───────────────────────────────────────────────────────────
 const endpointTable = [
-  { provider: 'kimi', billing: 'subscription', isDefault: true, model: 'kimi-for-coding', baseUrl: 'https://api.kimi.com/coding/v1' },
-  { provider: 'kimi', billing: 'api', isDefault: false, model: 'kimi-k3.1-pro', baseUrl: 'https://api.moonshot.ai/v1' },
+  { provider: 'kimi', billing: 'subscription', isDefault: true, model: 'k3.2-flash', baseUrl: 'https://api.kimi.com/coding/v1' },
+  { provider: 'kimi', billing: 'api', isDefault: false, model: 'kimi-k3.2-flash', baseUrl: 'https://api.moonshot.ai/v1' },
   { provider: 'glm (zai)', billing: 'subscription', isDefault: true, model: 'glm-5.4', baseUrl: 'https://api.z.ai/api/coding/paas/v4' },
-  { provider: 'glm (zai)', billing: 'api', isDefault: false, model: 'glm-5.3', baseUrl: 'https://api.z.ai/api/paas/v4' },
+  { provider: 'glm (zai)', billing: 'api', isDefault: false, model: 'glm-5.4', baseUrl: 'https://api.z.ai/api/paas/v4' },
   { provider: 'deepseek', billing: '—', isDefault: false, model: 'deepseek-flash', baseUrl: 'https://api.deepseek.com' },
   { provider: 'openai', billing: '—', isDefault: false, model: 'gpt-4o-mini', baseUrl: 'https://api.openai.com/v1' },
 ]
@@ -321,46 +332,47 @@ const vendors: Vendor[] = [
         title: 'Endpoints',
         head: ['--billing', 'Default model', 'Base URL'],
         rows: [
-          ['subscription (default)', 'kimi-for-coding', 'https://api.kimi.com/coding/v1, or https://api.kimi.ai/coding/v1 for kimi.ai accounts'],
-          ['api', 'kimi-k3.1-pro', 'https://api.moonshot.ai/v1, or https://api.moonshot.cn/v1 with --region china'],
+          ['subscription (default)', 'k3.2-flash', 'https://api.kimi.com/coding/v1, or https://api.kimi.ai/coding/v1 for kimi.ai accounts'],
+          ['api', 'kimi-k3.2-flash', 'https://api.moonshot.ai/v1, or https://api.moonshot.cn/v1 with --region china'],
         ],
       },
       {
         title: 'Coding Plan models',
-        note: 'kimi-for-coding is the Coding Plan’s name for Kimi’s current coding model, upgraded in place. Rusta defaults to it: every plan that includes coding runs it with a 1M window, while k3 and k3.1-pro get 1M only from Pro.',
+        note: 'k3.2-flash is the default: every plan that includes coding runs it with a 1M window and its effort levels, while k3 and k3.1-pro get 1M only from Pro. kimi-for-coding and kimi-for-coding-highspeed retire on January 12, 2027.',
         head: ['Model id', 'Model', 'Context', 'Input', 'Effort (default)', 'Plans'],
         rows: [
-          ['kimi-for-coding', 'K2.8 Preview', '1,048,576', 'image, video', 'low / high / max (max)', 'Plus and above'],
-          ['kimi-for-coding-highspeed', 'K2.7 Code Highspeed: ~6× speed, ~3× quota', '262,144', 'image, video', 'none; always thinks', 'Pro and above'],
-          ['k3', 'K3', '1,048,576 from Pro, 262,144 on Plus', 'image, video', 'low / high / max (high)', 'Plus and above'],
-          ['k3-256k', 'K3, about half k3’s quota', '262,144', 'image', 'low / high / max (high)', 'Plus and above'],
+          ['k3.2-flash (default)', 'K3.2 Flash', '1,048,576', 'image, video', 'low / high / max (high)', 'Plus and above'],
           ['k3.1-pro', 'K3.1 Pro', '1,048,576 from Pro, 262,144 on Plus', 'image, video', 'low / high / max (high)', 'Plus and above'],
           ['k3.1-pro-highspeed', 'K3.1 Pro Highspeed: ~2–3× speed, ~2× quota', '1,048,576', 'image, video', 'low / high / max (high)', 'Pro and above'],
+          ['k3', 'K3', '1,048,576 from Pro, 262,144 on Plus', 'image, video', 'low / high / max (high)', 'Plus and above'],
+          ['k3-256k', 'K3, about half k3’s quota', '262,144', 'image', 'low / high / max (high)', 'Plus and above'],
+          ['kimi-for-coding', 'K2.8 Preview, retiring January 12, 2027', '1,048,576', 'image, video', 'low / high / max (max)', 'Plus and above'],
+          ['kimi-for-coding-highspeed', 'K2.7 Code Highspeed, retiring January 12, 2027', '262,144', 'image, video', 'none; always thinks', 'Pro and above'],
         ],
       },
       {
         title: 'Pay-per-token models',
-        note: 'kimi-k3.1-pro, Kimi’s flagship, which the platform unlocks after a top-up of at least $1. All of them take images; video goes through Kimi’s Files API, which Rusta uses on the Kimi Code endpoints only.',
+        note: 'kimi-k3.2-flash is the default, with all five effort levels. All of them take images and video; media goes through Kimi’s Files API on both endpoints, and a request takes at most 500 seconds of video.',
         head: ['Model id', 'Context', 'Thinking', 'Effort (default)', 'Dynamic tools'],
         rows: [
+          ['kimi-k3.2-flash (default)', '1,048,576', 'always', 'low / medium / high / xhigh / max (high)', 'yes'],
           ['kimi-k3.1-pro', '1,048,576', 'always', 'low / high / max (max)', 'yes'],
           ['kimi-k3.1-pro-highspeed', '1,048,576', 'always', 'low / high / max (max)', 'yes'],
           ['kimi-k3', '1,048,576', 'always', 'low / high / max (max)', 'yes'],
-          ['kimi-k2.7-code', '262,144', 'always', 'none', 'no'],
-          ['kimi-k2.7-code-highspeed', '262,144', 'always', 'none', 'no'],
-          ['kimi-k2.6', '262,144', 'on request', 'none', 'no'],
         ],
       },
       {
         title: 'Reasoning effort',
         note: 'Sent only to models that list effort levels: inside the thinking object as thinking.effort on Kimi Code, where Kimi validates it, and as a top-level reasoning_effort, with no thinking object, on the platform’s K3 series. A model without the mapped level gets the nearest one it has.',
-        head: ['You pass', 'Kimi receives'],
+        head: ['You pass', 'kimi-k3.2-flash', 'Other models with levels'],
         rows: [
-          ['ultra, max, xhigh', 'max'],
-          ['high, medium', 'high'],
-          ['low, minimum, minimal, light', 'low'],
-          ['off, none, disabled', 'thinking off, or the lowest effort where it cannot be turned off'],
-          ['unset or unrecognized', 'nothing, so the model default applies (Kimi answers an unknown effort with HTTP 400)'],
+          ['ultra, max', 'max', 'max'],
+          ['xhigh', 'xhigh', 'max'],
+          ['high', 'high', 'high'],
+          ['medium', 'medium', 'high'],
+          ['low, minimum, minimal, light', 'low', 'low'],
+          ['off, none, disabled', 'low', 'thinking off, or the lowest effort where it cannot be turned off'],
+          ['unset or unrecognized', 'high (the platform’s own default is max)', 'nothing, so the model default applies (Kimi answers an unknown effort with HTTP 400)'],
         ],
       },
     ],
@@ -387,7 +399,7 @@ const vendors: Vendor[] = [
             and refreshed in the background, so a new model or a changed window needs no Rusta
             release. {code('/provider refresh')} fetches it at once; the tables above are the
             fallback for a machine that has never reached the endpoint. {code('/model')} lists the
-            models with Kimi’s names ({code('kimi-for-coding — K2.8 Preview')}).
+            models with Kimi’s names ({code('k3.2-flash — K3.2 Flash')}).
           </>
         ),
       },
@@ -395,11 +407,11 @@ const vendors: Vendor[] = [
         title: 'Thinking off, where it can be',
         body: (
           <>
-            kimi-for-coding, kimi-for-coding-highspeed, k3, k3-256k and kimi-k2.6 get{' '}
-            {code('thinking: {"type": "disabled"}')} (Kimi Code serves the first four with K2.8
-            Preview, without thinking). K3.1 Pro answers disabled with HTTP 400, the platform’s K3
-            series has no off switch, and kimi-k2.7-code’s thinking cannot be disabled: these run at
-            their lowest effort instead, as Kimi advises for K3.1 Pro.
+            k3, k3-256k, kimi-for-coding and kimi-for-coding-highspeed get{' '}
+            {code('thinking: {"type": "disabled"}')} (Kimi Code serves the last two with K2.8
+            Preview, without thinking). K3.2 Flash and K3.1 Pro answer disabled with HTTP 400, and
+            the platform’s models have no off switch: these run at their lowest effort instead, as
+            Kimi advises for K3.1 Pro.
           </>
         ),
       },
@@ -407,10 +419,9 @@ const vendors: Vendor[] = [
         title: 'Sampling left to Kimi',
         body: (
           <>
-            Every model Kimi serves fixes its temperature (1.0; 0.6 for kimi-k2.6 without thinking)
-            and its top-p (0.95), and answers any other value with HTTP 400. So the Kimi provider
-            sends neither: a configured {code('temperature')} or {code('top_p')} is dropped, with a
-            warning once per run.
+            Every model Kimi serves fixes its temperature (1.0) and its top-p (0.95), and answers
+            any other value with HTTP 400. So the Kimi provider sends neither: a configured{' '}
+            {code('temperature')} or {code('top_p')} is dropped, with a warning once per run.
           </>
         ),
       },
@@ -422,8 +433,9 @@ const vendors: Vendor[] = [
             The platform bills each cache write for its K3 series once, for five minutes by default
             or an hour at twice the write price: an interactive session asks for {code('1h')}, since
             its turns wait on you, and a headless run takes {code('5m')}; {code('--prompt-cache-ttl')}{' '}
-            chooses. Kimi Code and the K2 models bill no writes. Changing effort mid-session
-            invalidates the cache, so pick one per session.
+            chooses. Kimi Code bills no writes and is sent nothing. Changing effort mid-session
+            invalidates the cache: {code('/effort <level>')} waits for confirmation in a session
+            that has begun, offering {code('/new')} or {code('/compact')} first.
           </>
         ),
       },
@@ -443,8 +455,10 @@ const vendors: Vendor[] = [
           <>
             Moonshot’s validator is stricter than OpenAI’s, and realistic MCP tool schemas bounce.
             Rusta rewrites each one before it is sent: local {code('$ref')}s dereferenced, circular
-            references kept, unreferenced definitions dropped, missing types filled in, and{' '}
-            {code('enum')}/{code('const')} conflicts with {code('type')} repaired.
+            references kept, unreferenced definitions dropped, missing types filled in,{' '}
+            {code('enum')}/{code('const')} conflicts with {code('type')} repaired, and a property
+            schema of {code('true')} — or {code('items')} of {code('true')} or a list — written in
+            the form Kimi takes, so one lax tool does not fail every request of the session.
           </>
         ),
       },
@@ -466,11 +480,12 @@ const vendors: Vendor[] = [
           <>
             With the same key: {code('/search')} and {code('/fetch')} back {code('web_search')} and{' '}
             {code('web_reader')} (the page comes back as Markdown; if the fetch fails, Rusta fetches
-            the page itself), {code('/tools')} writes session titles, {code('/usages')} gives{' '}
-            {code('/usage')} the plan’s 5-hour and weekly windows, and {code('/files')} takes images
-            and video by reference — uploaded once, referenced as {code('ms://<id>')} afterwards, and
-            uploaded again if Kimi no longer has it. A transient 402 “Unable to verify membership
-            benefits” is retried, as Kimi documents.
+            the page itself) — on the Coding Plan and, with a pay-per-token key, on the platform
+            too — {code('/tools')} writes session titles, {code('/usages')} gives {code('/usage')}{' '}
+            the plan’s 5-hour and weekly windows, and Kimi’s Files API takes images and video by
+            reference — uploaded once, referenced as {code('ms://<id>')} afterwards, and uploaded
+            again if Kimi no longer has it. A transient 402 “Unable to verify membership benefits”
+            is retried, as Kimi documents.
           </>
         ),
       },
@@ -482,8 +497,8 @@ const vendors: Vendor[] = [
   Rusta setup
 
   Which provider?
-    1) Kimi   (Moonshot)  — kimi-for-coding / K2.8 Preview, 1M context
-    2) GLM    (z.ai)      — glm-5.4 on the Coding Plan, glm-5.3 per token, 1M context
+    1) Kimi   (Moonshot)  — K3.2 Flash, 1M context, vision
+    2) GLM    (z.ai)      — glm-5.4, 1M context, vision
     3) DeepSeek           — deepseek-flash, 1M context, hybrid thinking, vision
     4) OpenAI-compatible endpoint
   Provider [1]: 1
@@ -494,22 +509,23 @@ const vendors: Vendor[] = [
   Key type [1]: 1
 
   endpoint  https://api.kimi.com/coding/v1
-  model     kimi-for-coding
+  model     k3.2-flash
 
   Create a key: https://www.kimi.com/code/console
   Paste your API key:
   checking… key accepted
 
   models on https://api.kimi.com/coding/v1:
-    kimi-for-coding (K2.8 Preview), 1M context, image and video input, effort low/high/max (default max)
-    kimi-for-coding-highspeed (K2.7 Code Highspeed), 256K context, image and video input
-    k3 (K3), 1M context, image and video input, effort low/high/max (default high)
-    k3-256k (K3-256k), 256K context, image input, effort low/high/max (default high)
+    k3.2-flash (K3.2 Flash), 1M context, image and video input, effort low/high/max (default high)
     k3.1-pro (K3.1 Pro), 1M context, image and video input, effort low/high/max (default high)
     k3.1-pro-highspeed (K3.1 Pro Highspeed 2x Usage Cost), 1M context, image and video input, effort low/high/max (default high)
+    k3 (K3), 1M context, image and video input, effort low/high/max (default high)
+    k3-256k (K3-256k), 256K context, image input, effort low/high/max (default high)
+    kimi-for-coding (K2.8 Preview (Retiring Jan 12, 2027)), 1M context, image and video input, effort low/high/max (default max)
+    kimi-for-coding-highspeed (K2.7 Code Highspeed (Retiring Jan 12, 2027)), 256K context, image and video input
 
   saved to ~/.config/rusta/config.toml
-  using kimi-for-coding on https://api.kimi.com/coding/v1`,
+  using k3.2-flash on https://api.kimi.com/coding/v1`,
     },
     openWeights: (
       <>
@@ -527,9 +543,9 @@ const vendors: Vendor[] = [
     summary: (
       <>
         <code className="text-slate-300">--provider glm</code> (alias{' '}
-        <code className="text-slate-300">zai</code>). Z.AI serves glm-5.4 on the Coding Plan only,
-        so it is the plan’s default and a pay-per-token key runs glm-5.3: there the billing changes
-        the URL, the default model, and which web tools the session gets.
+        <code className="text-slate-300">zai</code>). Z.AI serves glm-5.4 on both plans — the
+        Coding Plan and pay-per-token — so it is the default either way: the billing changes the URL,
+        the prices, and which web tools the session gets.
       </>
     ),
     facts: [
@@ -544,15 +560,15 @@ const vendors: Vendor[] = [
         head: ['--billing', 'Default model', 'Base URL'],
         rows: [
           ['subscription (default)', 'glm-5.4', 'https://api.z.ai/api/coding/paas/v4, or https://open.bigmodel.cn/api/coding/paas/v4 with --region china'],
-          ['api', 'glm-5.3', 'https://api.z.ai/api/paas/v4, or https://open.bigmodel.cn/api/paas/v4 with --region china'],
+          ['api', 'glm-5.4', 'https://api.z.ai/api/paas/v4, or https://open.bigmodel.cn/api/paas/v4 with --region china'],
         ],
       },
       {
         title: 'Models',
         head: ['Model id', 'Context', 'Max output', 'Input', 'Effort (default)'],
         rows: [
-          ['glm-5.4 (Coding Plan default)', '1,048,576', '131,072', 'image, video', 'low / high / max (max); always thinks'],
-          ['glm-5.3 (pay-per-token default)', '1,048,576', '131,072', 'text', 'low / high / max (max); always thinks'],
+          ['glm-5.4 (default)', '1,048,576', '131,072', 'image, video', 'low / high / max (max); always thinks'],
+          ['glm-5.3', '1,048,576', '131,072', 'text', 'low / high / max (max); always thinks'],
           ['glm-5.3-flash', '1,048,576', '131,072', 'image, video', 'low / high / max (max); always thinks'],
           ['glm-5.3-flashx', '—', '—', 'image', 'the faster GLM-5.3-Flash, pay-per-token only'],
           ['glm-5.3-flashx-legal', '—', '—', 'image', 'FlashX’s variant for legal work, pay-per-token only'],
@@ -561,7 +577,7 @@ const vendors: Vendor[] = [
       },
       {
         title: 'What the Coding Plan answers',
-        note: 'The Coding Plan serves three models under their own names; other ids still get an answer, often from another model. Rusta follows the model that actually answers — its window, thinking and effort — so on the plan glm-5.1 is a 1M-context GLM-5.3. The pay-per-token endpoint serves every other id as itself, and refuses glm-5.4 with error 1220.',
+        note: 'The Coding Plan serves three models under their own names; other ids still get an answer, often from another model. Rusta follows the model that actually answers — its window, thinking and effort — so on the plan glm-5.1 is a 1M-context GLM-5.3. The pay-per-token endpoint serves every id as itself, and bills glm-5.4 per token: $1.40 in, $0.26 cached, $4.40 out per million.',
         head: ['Requested', 'On the Coding Plan'],
         rows: [
           ['glm-5.4, glm-5.3, glm-5.3-flash', 'Served'],
@@ -586,14 +602,12 @@ const vendors: Vendor[] = [
     ],
     features: [
       {
-        title: 'GLM-5.4, on the Coding Plan',
+        title: 'GLM-5.4, on either plan',
         body: (
           <>
-            Z.AI serves GLM-5.4 on the Coding Plan and refuses it to a pay-per-token key with error
-            1220, though every endpoint’s model list names it. Rusta makes it the plan’s default and
-            keeps {code('glm-5.3')} for a pay-per-token key: a request for GLM-5.4 with one says so
-            and what to use instead, {code('rusta doctor')} flags the setup, and {code('/model')}{' '}
-            leaves it out. It reads images and video itself, so a session on it starts no{' '}
+            Z.AI serves GLM-5.4 on the Coding Plan and per token, and Rusta makes it the default on
+            both: a pay-per-token key is billed per token for it ($1.40 in, $0.26 cached, $4.40 out
+            per million). It reads images and video itself, so a session on it starts no{' '}
             {code('zai_vision')} server.
           </>
         ),
@@ -714,8 +728,8 @@ const vendors: Vendor[] = [
   Rusta setup
 
   Which provider?
-    1) Kimi   (Moonshot)  — kimi-for-coding / K2.8 Preview, 1M context
-    2) GLM    (z.ai)      — glm-5.4 on the Coding Plan, glm-5.3 per token, 1M context
+    1) Kimi   (Moonshot)  — K3.2 Flash, 1M context, vision
+    2) GLM    (z.ai)      — glm-5.4, 1M context, vision
     3) DeepSeek           — deepseek-flash, 1M context, hybrid thinking, vision
     4) OpenAI-compatible endpoint
   Provider [1]: 2
@@ -731,7 +745,7 @@ const vendors: Vendor[] = [
   Region [1]: 1
 
   endpoint  https://api.z.ai/api/coding/paas/v4
-  model     glm-5.3
+  model     glm-5.4
 
   Create a key: https://z.ai/manage-apikey/apikey-list
   Paste your API key:
@@ -739,14 +753,14 @@ const vendors: Vendor[] = [
   Z.AI accepts any key here and bills it by its type: for a Coding Plan subscription it must be a Personal Coding Plan (or Team Coding Plan) key, as z.ai's API Keys page lists it.
 
   saved to ~/.config/rusta/config.toml
-  using glm-5.3 on https://api.z.ai/api/coding/paas/v4
+  using glm-5.4 on https://api.z.ai/api/coding/paas/v4
 
 $ rusta doctor
 ok     provider: provider set to glm
 ok     endpoint: https://api.z.ai/api/coding/paas/v4  (Coding Plan subscription, Global)
 ok     api key: API key is configured
-warn   model: no model configured; defaulting to glm-5.3
-ok     glm plan: glm-5.3 on the GLM Coding Plan
+warn   model: no model configured; defaulting to glm-5.4
+ok     glm plan: glm-5.4 on the GLM Coding Plan
 ok     vision mcp: npx with Z_AI_API_KEY and Z_AI_MODE set
 ok     permissions: using default permission mode
 ok     records: records will be written to ~/.local/share/rusta/records/default.jsonl
@@ -919,8 +933,8 @@ ok     mcp servers: 5 connected (devscriptor, zai_web_search, zai_web_reader, za
   Rusta setup
 
   Which provider?
-    1) Kimi   (Moonshot)  — kimi-for-coding / K2.8 Preview, 1M context
-    2) GLM    (z.ai)      — glm-5.4 on the Coding Plan, glm-5.3 per token, 1M context
+    1) Kimi   (Moonshot)  — K3.2 Flash, 1M context, vision
+    2) GLM    (z.ai)      — glm-5.4, 1M context, vision
     3) DeepSeek           — deepseek-flash, 1M context, hybrid thinking, vision
     4) OpenAI-compatible endpoint
   Provider [1]: 3
