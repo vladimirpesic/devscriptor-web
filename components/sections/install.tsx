@@ -8,7 +8,6 @@ import {
   Terminal,
   Check
 } from 'lucide-react'
-import { PlatformLogo, type PlatformKey } from '@/components/platform-logo'
 import { LICENSE_SUMMARY } from '@/lib/licensing'
 import { archiveName, linuxDownloadCommand, repoUrl, RELEASE_TARGETS } from '@/lib/github'
 
@@ -18,17 +17,6 @@ const QUICK_INSTALL = `${linuxDownloadCommand('devscriptor')}
 sha256sum -c ${ARCHIVE}.sha256   # verify — prints "OK"
 tar -xzf ${ARCHIVE}
 sudo mv ${FOLDER}/devscriptor /usr/local/bin/`
-
-const installMethods: {
-  name: string
-  platform: PlatformKey
-  platforms: string
-}[] = [
-  { name: 'Linux x86_64', platform: 'linux', platforms: 'Intel / AMD 64-bit' },
-  { name: 'Linux aarch64', platform: 'linux', platforms: 'ARM64' },
-  { name: 'macOS', platform: 'macos', platforms: 'Apple Silicon & Intel' },
-  { name: 'Windows x86_64', platform: 'windows', platforms: '64-bit' },
-]
 
 const prerequisites = [
   'One self-contained binary — no OpenSSL or extra packages to install',
@@ -60,7 +48,7 @@ export function Install() {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4"
           >
             <span className="text-white">Install in</span>{' '}
-            <span className="text-gradient">Three Steps</span>
+            <span className="text-gradient">One Command</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -87,31 +75,9 @@ export function Install() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.25 }}
           >
-            <LearnMoreButton href="/download/" variant="outline" />
+            <LearnMoreButton href="/download/" variant="outline" text="All platforms, checksums and manual install" />
           </motion.div>
         </div>
-
-        {/* Installation methods grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-4xl mx-auto mb-12"
-        >
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {installMethods.map((method, index) => (
-              <div 
-                key={index}
-                className="bg-slate-900/50 border border-slate-800 rounded-xl p-4 text-center hover:border-slate-700 transition-colors"
-              >
-                <PlatformLogo platform={method.platform} className="w-6 h-6 mx-auto mb-2" />
-                <div className="text-sm font-medium text-white">{method.name}</div>
-                <div className="text-xs text-slate-400 mt-1">{method.platforms}</div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
 
         {/* Quick install command */}
         <motion.div

@@ -3,7 +3,6 @@
 import { Mail, Heart } from 'lucide-react'
 import { BrandMark } from '@/components/brand-mark'
 import { productNav, moduleNav, resourceNav, sourceNav, CONTACT_EMAIL } from '@/lib/navigation'
-import { supportNav } from '@/lib/support'
 import { sponsorNav } from '@/lib/sponsorship'
 import { COPYRIGHT, LICENSE_NAME, LICENSE_SPDX } from '@/lib/licensing'
 import Link from 'next/link'
@@ -63,8 +62,9 @@ export function Footer() {
             </div>
           ))}
 
-          {/* Sponsor — voluntary, through GitHub Sponsors. It funds maintenance;
-              the license is the same for everyone either way. */}
+          {/* Sponsor — voluntary, through GitHub Sponsors. The /sponsor/ page holds
+              the tiers, the funding and the corporate path; the license is the same
+              for everyone either way. */}
           <div>
             <h4 className="text-white font-semibold mb-4 flex items-center gap-1.5">
               <Heart className="w-3.5 h-3.5 text-rose-400" />
@@ -75,18 +75,6 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-slate-400 hover:text-white text-sm transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-              {supportNav.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="text-slate-400 hover:text-white text-sm transition-colors"
                   >
                     {link.label}

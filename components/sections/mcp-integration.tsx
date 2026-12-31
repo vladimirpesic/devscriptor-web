@@ -18,7 +18,6 @@ const toolCategories = [
     icon: Code2,
     color: 'text-blue-400',
     bgColor: 'bg-blue-500/10',
-    href: '/mcp-tools/',
     items: ['scan_codebase', 'semantic_search', 'get_relationships', 'get_change_impact', 'add_context_note', 'find_dead_code', 'start_watching'],
   },
   {
@@ -27,7 +26,6 @@ const toolCategories = [
     icon: Layers,
     color: 'text-purple-400',
     bgColor: 'bg-purple-500/10',
-    href: '/lsp-integration/',
     items: ['get_hover', 'get_definition', 'get_references', 'get_completions', 'get_call_hierarchy', 'get_diagnostics'],
   },
   {
@@ -36,7 +34,6 @@ const toolCategories = [
     icon: Settings,
     color: 'text-emerald-400',
     bgColor: 'bg-emerald-500/10',
-    href: '/lsp-integration/',
     items: ['lsp_arch_detect', 'lsp_arch_check', 'lsp_arch_batch_check', 'lsp_arch_status', 'lsp_arch_setup'],
   },
 ]
@@ -94,26 +91,8 @@ export function MCPIntegration() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.25 }}
           >
-            <LearnMoreButton href="/mcp-tools/" variant="outline" />
+            <LearnMoreButton href="/mcp-tools/" variant="outline" text="All 76 tools" />
           </motion.div>
-        </motion.div>
-
-        {/* Tool counts */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="max-w-4xl mx-auto mb-12"
-        >
-          <div className="grid grid-cols-3 gap-2 sm:gap-4">
-            {toolCategories.map((cat, index) => (
-              <div key={index} className="bg-slate-900/50 border border-slate-800 rounded-xl p-3 sm:p-6 text-center min-w-0">
-                <div className={`text-3xl sm:text-4xl font-bold ${cat.color} mb-1`}>{cat.count}</div>
-                <div className="text-slate-400 text-xs sm:text-sm break-words leading-tight">{cat.category}</div>
-              </div>
-            ))}
-          </div>
         </motion.div>
 
         {/* Tool categories */}
@@ -145,9 +124,6 @@ export function MCPIntegration() {
                         {tool}
                       </code>
                     ))}
-                  </div>
-                  <div className="mt-4 pt-1">
-                    <LearnMoreButton href={category.href} />
                   </div>
                 </CardContent>
               </Card>

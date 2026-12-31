@@ -37,7 +37,7 @@ const features = [
   {
     icon: Share2,
     title: 'Shared Through a Folder',
-    description: 'Share a project’s notes with devscriptor context share — in the repository, a network drive or a synced folder — merged column by column by the built-in sqlite-sync extension: no server, no network call.',
+    description: 'Share a project’s notes through a folder — merged column by column by the built-in sqlite-sync extension, with no server and no network call.',
   },
 ]
 
@@ -87,7 +87,7 @@ export function ContextGraph() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.25 }}
           >
-            <LearnMoreButton href="/context-graph/" variant="outline" />
+            <LearnMoreButton href="/context-graph/" variant="outline" text="Explore the Context Graph" />
           </motion.div>
         </div>
 
@@ -120,28 +120,25 @@ export function ContextGraph() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-8"
+          className="text-center mb-6"
         >
-          <h3 className="text-lg font-semibold text-white mb-2">9 Structured Note Types</h3>
-          <p className="text-slate-400 text-sm">Comprehensive knowledge capture for any scenario</p>
+          <h3 className="text-lg font-semibold text-white">9 Structured Note Types</h3>
         </motion.div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
+        <div className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
           {noteTypes.map((note, index) => (
-            <motion.div
+            <motion.span
               key={index}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.3, delay: index * 0.05 }}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/50 px-3 py-1.5 text-xs"
             >
-              <div className="bg-slate-900/50 border border-slate-800 rounded-lg p-3 text-center hover:border-slate-700 transition-colors">
-                <Badge className={`bg-gradient-to-r ${note.color} text-white border-0 text-xs mb-2`}>
-                  {note.type}
-                </Badge>
-                <div className="text-xs text-slate-400">{note.title}</div>
-              </div>
-            </motion.div>
+              <span className={`h-1.5 w-1.5 rounded-full bg-gradient-to-r ${note.color}`} />
+              <code className="font-mono text-slate-300">{note.type}</code>
+              <span className="text-slate-400">{note.title}</span>
+            </motion.span>
           ))}
         </div>
       </div>

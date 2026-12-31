@@ -17,7 +17,7 @@ export default function Home() {
     <main className="min-h-screen bg-slate-950">
       <Navigation />
       <Hero />
-      <section className="py-12 bg-slate-950">
+      <section id="download" className="py-12 bg-slate-950 scroll-mt-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <DownloadSection variant="compact" />
         </div>

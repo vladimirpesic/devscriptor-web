@@ -1,7 +1,9 @@
 // The sponsorship offer, said once.
 //
-// Every surface that asks for money reads from here: the /sponsor/ page, the
-// home-page band, the download page, the license page, the footer and the FAQ.
+// The /sponsor/ page reads the tiers, the funding breakdown, the sponsor FAQ and
+// the corporate contact link from here; the FAQ shares SPONSOR_FAQ, and the
+// footer links to the page through sponsorNav. Every other surface carries a
+// short link to /sponsor/ instead of repeating the offer.
 // The tiers mirror the ones published on GitHub Sponsors (up to 10 monthly and
 // 10 one-time, prices in USD; a published tier's price cannot be edited, so a
 // price change means retiring the tier and creating another).
@@ -228,8 +230,7 @@ export const SPONSOR_FAQ: SponsorQuestion[] = [
   },
 ]
 
-/** The site-wide sponsor links, beside the two GitHub Sponsors links in lib/support.ts. */
+/** The site-wide sponsor link: the /sponsor/ page holds the tiers, what they fund and the corporate path. */
 export const sponsorNav: NavItem[] = [
-  { label: 'Sponsorship tiers', href: '/sponsor/' },
-  { label: 'Corporate sponsorship', href: CORPORATE_EMAIL_HREF },
+  { label: 'Sponsor the tools', href: '/sponsor/' },
 ]

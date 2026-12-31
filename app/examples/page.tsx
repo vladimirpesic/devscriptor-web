@@ -99,47 +99,7 @@ devscriptor watch . --embed`,
   },
 ]
 
-const configExamples = [
-  {
-    id: 'claude-code',
-    title: 'Claude Code',
-    description: 'Add the server with the claude CLI. Claude Code loads the 6 tools that start most tasks upfront, and the other 70 when Claude searches for them.',
-    code: `# For the project you run it in
-claude mcp add --transport stdio devscriptor -- devscriptor mcp
 
-# For all your projects
-claude mcp add --transport stdio --scope user devscriptor -- devscriptor mcp`,
-    language: 'bash',
-  },
-  {
-    id: 'claude-desktop',
-    title: 'Claude Desktop / Cline',
-    description: 'Point your client at the devscriptor binary on your PATH, with the mcp subcommand.',
-    code: `{
-  "mcpServers": {
-    "devscriptor": {
-      "command": "devscriptor",
-      "args": ["mcp"]
-    }
-  }
-}`,
-    language: 'json',
-  },
-  {
-    id: 'cursor',
-    title: 'Cursor',
-    description: 'Add to your Cursor MCP config (~/.cursor/mcp.json). Same shape on every platform.',
-    code: `{
-  "mcpServers": {
-    "devscriptor": {
-      "command": "devscriptor",
-      "args": ["mcp"]
-    }
-  }
-}`,
-    language: 'json',
-  },
-]
 
 const lspExamples = [
   {
@@ -283,10 +243,26 @@ export default function ExamplesPage() {
             </TabsContent>
 
             <TabsContent value="config">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {configExamples.map((example) => (
-                  <ExampleCard key={example.id} example={example} />
-                ))}
+              <div className="max-w-3xl mx-auto">
+                <Card className="bg-slate-900/50 border-slate-800">
+                  <CardHeader className="pb-3">
+                    <CardTitle className="text-lg text-white">Claude Code, Claude Desktop, Cline &amp; Cursor</CardTitle>
+                    <p className="text-sm text-slate-400">
+                      Each client&apos;s configuration — the claude CLI command, the mcpServers
+                      entry for Claude Desktop, Cline and Cursor, and how Claude Code loads the 6
+                      tools that start most tasks upfront and the other 70 when it searches for
+                      them — is in the MCP Tools reference.
+                    </p>
+                  </CardHeader>
+                  <CardContent>
+                    <a
+                      href="/mcp-tools/"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium transition-colors"
+                    >
+                      MCP client configuration
+                    </a>
+                  </CardContent>
+                </Card>
               </div>
             </TabsContent>
 

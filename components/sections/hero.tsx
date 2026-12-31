@@ -3,22 +3,14 @@
 import { motion } from 'framer-motion'
 import { buttonClass } from '@/components/ui/button'
 import {
-  Feather,
-  Terminal,
-  Database,
   Sparkles,
-  Shield,
   ChevronRight,
   Zap,
   Layers,
   Brain,
   Search,
 } from 'lucide-react'
-import { RUSTA_VERSION, linuxDownloadCommand, archiveName, RELEASE_TARGETS } from '@/lib/github'
-
-const DOWNLOAD_COMMAND = linuxDownloadCommand('devscriptor')
-const CHECKSUM_FILE = `${archiveName('devscriptor', RELEASE_TARGETS[0])}.sha256`
-const VERIFY_COMMAND = `sha256sum -c ${CHECKSUM_FILE}`
+import { RUSTA_VERSION } from '@/lib/github'
 
 export function Hero() {
   return (
@@ -57,28 +49,6 @@ export function Hero() {
             for any AI coding agent — analysed on your machine, open source.
           </motion.p>
 
-          {/* The tools stay light on the context */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="mx-auto mb-10 flex max-w-3xl items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-left"
-          >
-            <Feather aria-hidden="true" className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-400" />
-            <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
-              <span className="font-semibold text-emerald-300">
-                76 tools, without crowding the context window.
-              </span>{' '}
-              Rusta keeps the 6 it uses most in the model&apos;s tool table and lists the other 70
-              in a line each, loading one only when a task needs it: about a fifth of the room all
-              76 definitions would take. Claude Code loads the same 6 upfront and keeps the other 70
-              behind its tool search.{' '}
-              <a href="/rusta/#devscriptor" className="whitespace-nowrap text-blue-400 hover:text-blue-300">
-                How it works
-              </a>
-            </p>
-          </motion.div>
-
           {/* Key highlights - 4 main features */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -108,31 +78,6 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* Additional highlights row */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.35 }}
-            className="flex flex-wrap justify-center gap-4 mb-10"
-          >
-            <div className="flex items-center gap-2 text-slate-400">
-              <Database className="w-4 h-4 text-emerald-400" />
-              <span className="text-sm">Single SQLite File</span>
-            </div>
-            <div className="flex items-center gap-2 text-slate-400">
-              <Terminal className="w-4 h-4 text-blue-400" />
-              <span className="text-sm">26 Languages &amp; Frameworks</span>
-            </div>
-            <div className="flex items-center gap-2 text-slate-400">
-              <Shield className="w-4 h-4 text-cyan-400" />
-              <span className="text-sm">Local & Private</span>
-            </div>
-            <div className="flex items-center gap-2 text-slate-400">
-              <Sparkles className="w-4 h-4 text-purple-400" />
-              <span className="text-sm">Fast, Parallel Parsing</span>
-            </div>
-          </motion.div>
-
           {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -141,7 +86,7 @@ export function Hero() {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <a
-              href="/download/"
+              href="#download"
               className={buttonClass({
                 size: 'lg',
                 className:
@@ -184,51 +129,8 @@ export function Hero() {
             </a>
           </motion.div>
 
-          {/* Install command */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="mt-12"
-          >
-            <CommandLine command={DOWNLOAD_COMMAND} />
-            <p className="mt-2 text-sm text-slate-400">
-              Linux x86_64: the archive and its checksum — verify with:
-            </p>
-            <CommandLine command={VERIFY_COMMAND} className="mt-2" codeClassName="text-slate-400" />
-            <p className="mt-2 text-sm text-slate-400">
-              Or pick another <a href="/download/" className="text-blue-400 hover:text-blue-300">platform</a>
-            </p>
-          </motion.div>
         </div>
       </div>
     </section>
-  )
-}
-
-/** A one-line shell command that scrolls horizontally on narrow screens, with a copy button. */
-function CommandLine({
-  command,
-  className = '',
-  codeClassName = 'text-emerald-400',
-}: {
-  command: string
-  className?: string
-  codeClassName?: string
-}) {
-  return (
-    <div className={`mx-auto flex max-w-full items-center gap-3 bg-slate-950/80 backdrop-blur-sm border border-slate-800 rounded-lg px-4 sm:px-6 py-3 w-fit ${className}`}>
-      <span className="text-slate-400 flex-shrink-0">$</span>
-      <code tabIndex={0} className={`${codeClassName} font-mono text-xs sm:text-sm overflow-x-auto whitespace-nowrap`}>{command}</code>
-      <button
-        className="text-slate-400 hover:text-white transition-colors flex-shrink-0"
-        aria-label="Copy the command"
-        onClick={() => navigator.clipboard.writeText(command)}
-      >
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-        </svg>
-      </button>
-    </div>
   )
 }

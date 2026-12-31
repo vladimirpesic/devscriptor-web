@@ -570,6 +570,7 @@ export default function MCPToolsPage() {
 }`}</code>
                   </pre>
                   <p className="text-xs text-slate-400 mt-3">
+                    Add it to your Cursor MCP config (<code className="text-slate-400">~/.cursor/mcp.json</code>).
                     Identical on every platform — Devscriptor ships one executable answering to one
                     name (<code className="text-slate-400">devscriptor.exe</code> on Windows).
                   </p>

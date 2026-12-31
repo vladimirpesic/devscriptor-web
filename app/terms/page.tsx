@@ -19,7 +19,6 @@ import {
   Code2,
 } from 'lucide-react'
 import { CONTACT_EMAIL } from '@/lib/navigation'
-import { supportNav } from '@/lib/support'
 import { COPYRIGHT, LICENSE_NAME, LICENSE_SPDX, RUSTA_NOT_AFFILIATED } from '@/lib/licensing'
 import { WEBSITE_REPO_URL, licenseUrl, repoUrl } from '@/lib/github'
 
@@ -290,33 +289,17 @@ export default function LicensePage() {
                 listed and reach a best-effort support channel; there is still no license to buy.
               </p>
               <div className="flex flex-wrap gap-3">
-                {supportNav.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-sm font-medium text-rose-200 transition-colors hover:bg-rose-500/20"
-                  >
-                    <Heart className="h-4 w-4" />
-                    {link.label}
-                  </a>
-                ))}
                 <a
                   href="/sponsor/"
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-700"
+                  className="inline-flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-2 text-sm font-medium text-rose-200 transition-colors hover:bg-rose-500/20"
                 >
-                  <Building2 className="h-4 w-4" />
-                  Sponsorship tiers
+                  <Heart className="h-4 w-4" />
+                  Sponsorship tiers and what they fund
                 </a>
               </div>
               <p className="mt-3 text-xs text-slate-400">
                 Payments go through GitHub Sponsors, under GitHub&rsquo;s terms; tiers, corporate
-                billing and what the money funds are on the{' '}
-                <a href="/sponsor/" className="text-cyan-400 underline underline-offset-4">
-                  sponsor page
-                </a>
-                .
+                billing and what the money funds are on the sponsor page.
               </p>
             </div>
 

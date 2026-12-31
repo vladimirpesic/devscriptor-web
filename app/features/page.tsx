@@ -144,6 +144,7 @@ const features = [
     details: [
       'No code sent to external services',
       'No telemetry or analytics',
+      'The network is used only for the one-time embedding-model download and the language servers you ask for',
       'One-time embedding-model download, then fully offline',
       'Pre-stage the model cache for air-gapped use',
     ],
@@ -168,7 +169,7 @@ const features = [
     title: 'Semantic Search',
     description: 'Find code by meaning, not just keywords. Local vector embeddings, no API keys, hybrid-ranked with keyword search.',
     details: [
-      'Local jina-embeddings-v2-base-code (768-dim)',
+      'Local jina-embeddings-v2-base-code (768-dim, INT8-quantized)',
       'No API keys — runs offline once cached',
       'Cosine similarity via sqlite-vec',
       'RRF hybrid fusion of keyword + vector results',

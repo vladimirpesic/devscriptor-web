@@ -1,7 +1,6 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { LearnMoreButton } from '@/components/learn-more-button'
 import {
@@ -12,26 +11,10 @@ import {
 } from 'lucide-react'
 
 const securityFeatures = [
-  {
-    icon: Lock,
-    title: 'Local-First Analysis',
-    description: 'Scanning, indexing, and search make no network calls.',
-  },
-  {
-    icon: Server,
-    title: 'Single SQLite File',
-    description: 'Your knowledge graph lives in one portable local file.',
-  },
-  {
-    icon: WifiOff,
-    title: 'Air-gapped Ready',
-    description: 'Runs fully offline once the model is cached.',
-  },
-  {
-    icon: Shield,
-    title: 'No Telemetry',
-    description: 'No analytics, no tracking, no phone-home.',
-  },
+  { icon: Lock, title: 'Local-First Analysis' },
+  { icon: Server, title: 'Single SQLite File' },
+  { icon: WifiOff, title: 'Air-gapped Ready' },
+  { icon: Shield, title: 'No Telemetry' },
 ]
 
 export function Security() {
@@ -61,8 +44,8 @@ export function Security() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4"
           >
-            <span className="text-white">Devscriptor Never Sends</span>{' '}
-            <span className="text-gradient">Your Code Anywhere</span>
+            <span className="text-white">Private</span>{' '}
+            <span className="text-gradient">by Design</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -80,12 +63,12 @@ export function Security() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.25 }}
           >
-            <LearnMoreButton href="/security/" variant="outline" />
+            <LearnMoreButton href="/security/" variant="outline" text="Security & Privacy" />
           </motion.div>
         </div>
 
-        {/* Security features grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        {/* Security highlights */}
+        <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
           {securityFeatures.map((feature, index) => (
             <motion.div
               key={index}
@@ -93,18 +76,10 @@ export function Security() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/50 px-4 py-2.5"
             >
-              <Card className="h-full bg-slate-900/50 border-slate-800">
-                <CardHeader className="pb-2">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-3">
-                    <feature.icon className="w-5 h-5 text-emerald-400" />
-                  </div>
-                  <CardTitle className="text-sm text-white">{feature.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-slate-400 text-xs">{feature.description}</p>
-                </CardContent>
-              </Card>
+              <feature.icon className="w-4 h-4 text-emerald-400" />
+              <span className="text-sm text-slate-300">{feature.title}</span>
             </motion.div>
           ))}
         </div>

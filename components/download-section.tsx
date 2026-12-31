@@ -37,27 +37,6 @@ interface DownloadSectionProps {
   className?: string;
 }
 
-/** One-line summary of what a product's archive contains. */
-const BLURBS: Record<ProductId, React.ReactNode> = {
-  devscriptor: (
-    <>
-      Every archive holds one folder with the license, the license texts of the libraries
-      compiled into it, and a single <code>devscriptor</code> executable — the CLI, the
-      language-server integration, the Context Graph and the MCP server. AI coding agents start
-      the server with <code>devscriptor mcp</code>.
-    </>
-  ),
-  rusta: (
-    <>
-      Every archive holds one folder with the license and a single <code>rusta</code> executable —
-      the agent, the Kimi, GLM, DeepSeek and OpenAI-compatible providers, the MCP client and the
-      REPL. Run{' '}
-      <code>rusta init</code> to pick a provider and verify your API key, then{' '}
-      <code>rusta doctor</code> to check the rest.
-    </>
-  ),
-};
-
 export function DownloadSection({
   variant = 'compact',
   product = 'devscriptor',
@@ -188,7 +167,7 @@ export function DownloadSection({
         <div className="rounded-lg border bg-muted/50 p-6">
           <h4 className="font-semibold">One self-contained binary</h4>
           <p className="mt-2 text-sm text-muted-foreground">
-            {BLURBS[product]} Download, extract, and add it to your PATH — or build it from source.
+            Download, extract, and add it to your PATH — or build it from source.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {['Linux x86_64', 'Linux aarch64', 'macOS (Apple Silicon)', 'macOS (Intel)', 'Windows x86_64'].map((p) => (

@@ -7,17 +7,10 @@ import {
   Database, 
   Brain,
   ArrowRight,
-  Terminal,
   Layers
 } from 'lucide-react'
 
 const steps = [
-  {
-    icon: Terminal,
-    title: 'Install',
-    description: 'Download the self-contained binary for macOS, Linux, or Windows and add it to your PATH.',
-    color: 'from-orange-500 to-red-500',
-  },
   {
     icon: FolderSearch,
     title: 'Scan',
@@ -33,13 +26,13 @@ const steps = [
   {
     icon: Layers,
     title: 'Connect LSP',
-    description: 'Language servers are found in four places — a config file, Devscriptor’s own installs, the system, VS Code extensions — and the missing ones installed when you ask.',
+    description: 'Language servers are found on your system or installed when you ask.',
     color: 'from-violet-500 to-purple-500',
   },
   {
     icon: Brain,
     title: 'Query',
-    description: 'AI connects via MCP with 76 tools: 33 Core + 38 LSP + 5 Architecture tools.',
+    description: 'Your AI agent connects over MCP and queries the knowledge graph.',
     color: 'from-teal-500 to-emerald-500',
   },
 ]
@@ -70,7 +63,7 @@ export function HowItWorks() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-lg text-slate-400 mb-6"
           >
-            From install to a queryable knowledge graph in five steps
+            From a codebase to a queryable knowledge graph in four steps
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -78,13 +71,13 @@ export function HowItWorks() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
           >
-            <LearnMoreButton href="/architecture/" variant="outline" />
+            <LearnMoreButton href="/architecture/" variant="outline" text="How it is built" />
           </motion.div>
         </div>
 
         {/* Steps */}
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {steps.map((step, index) => (
               <motion.div
                 key={index}

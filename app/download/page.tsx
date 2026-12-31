@@ -14,8 +14,6 @@ import {
   repoUrl,
   type ProductId,
 } from '@/lib/github'
-import { supportNav } from '@/lib/support'
-import { CORPORATE_EMAIL_HREF } from '@/lib/sponsorship'
 import { LICENSE_BADGE, LICENSE_NAME, LICENSE_SUMMARY } from '@/lib/licensing'
 import { PlatformLogo } from '@/components/platform-logo'
 import {
@@ -23,11 +21,8 @@ import {
   HardDrive,
   Sparkles,
   Bot,
-  Building2,
   Database,
   ArrowDown,
-  HandHeart,
-  Heart,
   Github,
 } from 'lucide-react'
 
@@ -426,57 +421,21 @@ cargo build --release -p rusta-cli --features tui   # with the terminal UI`}</co
         </div>
       </section>
 
-      {/* Sponsorship — at the end of the whole download and setup flow. Optional
-          and never required: the license grants everything to everyone. */}
-      <section className="border-t border-slate-800 py-16">
+      {/* Sponsorship — optional and never required: the license grants everything to everyone.
+          The tiers, funding and the corporate path are on /sponsor/. */}
+      <section className="border-t border-slate-800 py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl">
-            <div className="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-8 text-center">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-rose-500/10">
-                <HandHeart className="h-6 w-6 text-rose-400" />
-              </div>
-              <h2 className="mb-3 text-2xl font-bold text-white">Run the tools at work?</h2>
-              <p className="mx-auto mb-4 max-w-xl text-slate-400">
-                Devscriptor and Rusta are free software under the {LICENSE_NAME}, for personal and
-                commercial use alike — there is no license to buy, no key and no seat count.
-                Sponsorship is optional: it pays for maintenance, signed builds, CI and the
-                published benchmarks. From $100 a month, companies can be listed on the sponsor
-                page and get a best-effort support channel.
-              </p>
-              <p className="mx-auto mb-6 max-w-xl text-sm text-slate-400">
-                From $5 a month for individuals, $100 to $1,000 a month for teams and companies.
-              </p>
-              <div className="flex flex-wrap justify-center gap-3">
-                {supportNav.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-5 py-2.5 text-sm font-medium text-rose-200 transition-colors hover:bg-rose-500/20"
-                  >
-                    <Heart className="h-4 w-4" />
-                    {link.label}
-                  </a>
-                ))}
-                <a
-                  href={CORPORATE_EMAIL_HREF}
-                  className="inline-flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-5 py-2.5 text-sm font-medium text-blue-200 transition-colors hover:bg-blue-500/20"
-                >
-                  <Building2 className="h-4 w-4" />
-                  Corporate sponsorship
-                </a>
-              </div>
-              <p className="mt-4 text-xs text-slate-400">
-                Through GitHub Sponsors, with a GitHub account. Nothing about your code is
-                involved; tiers, invoicing and what the money funds are on the{' '}
-                <a href="/sponsor/" className="text-cyan-400 underline underline-offset-4">
-                  sponsor page
-                </a>
-                .
-              </p>
-            </div>
-          </div>
+          <p className="mx-auto max-w-3xl text-center text-sm leading-relaxed text-slate-400">
+            Devscriptor and Rusta are free software under the {LICENSE_NAME}, for personal and
+            commercial use alike — there is no license to buy, no key and no seat count.
+            Sponsorship is optional: from $5 a month for individuals, $100 to $1,000 a month for
+            teams and companies; it funds maintenance, signed builds, CI and the published
+            benchmarks. Tiers, invoicing and what the money funds are on the{' '}
+            <a href="/sponsor/" className="text-cyan-400 underline underline-offset-4">
+              sponsor page
+            </a>
+            .
+          </p>
         </div>
       </section>
 

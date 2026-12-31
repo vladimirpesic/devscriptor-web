@@ -8,15 +8,15 @@ import { VendorTabs, type VendorId } from '@/components/vendor-tabs'
 import { RustaLogo } from '@/components/rusta-logo'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { RUSTA_VERSION, repoUrl } from '@/lib/github'
+import { CURRENT_VERSION, RUSTA_VERSION, repoUrl } from '@/lib/github'
 import { LICENSE_BADGE, LICENSE_SPDX, LICENSE_SUMMARY, RUSTA_NOT_AFFILIATED } from '@/lib/licensing'
-import { CORPORATE_EMAIL_HREF, MONTHLY_URL } from '@/lib/sponsorship'
+import { DEEPSWE, MODEL_RESULTS } from '@/lib/benchmarks'
+import { pct } from '@/components/benchmarks/common'
 import {
   AlertTriangle,
   Bot,
   Boxes,
   Brain,
-  Building2,
   Coins,
   Cpu,
   Download,
@@ -26,8 +26,6 @@ import {
   GitBranch,
   GitFork,
   Github,
-  HandHeart,
-  Heart,
   KeyRound,
   Layers,
   Lock,
@@ -52,6 +50,13 @@ export const metadata: Metadata = {
   description:
     'Rusta is an open-source, native Rust coding agent for the terminal, built for Kimi (Moonshot AI), GLM (Z.AI) and DeepSeek models, with first-class Devscriptor code intelligence over MCP. Each request is shaped to what its endpoint documents.',
 }
+
+/** The published benchmark figures, derived from lib/benchmarks.ts like /benchmarks/ and the FAQ. */
+const DEEPSWE_SCORE = pct(DEEPSWE.solved, DEEPSWE.tasks)
+const SWE_RANGE = (() => {
+  const rates = MODEL_RESULTS.map((m) => m.resolved / m.tasks)
+  return `${(100 * Math.min(...rates)).toFixed(1)}–${pct(Math.max(...rates), 1)}`
+})()
 
 // ── Why a dedicated harness ──────────────────────────────────────────────────
 const shimProblems = [
@@ -1524,6 +1529,11 @@ scope  = "session"`}</code>
                   <code className="text-slate-400">plan</code> sub-agents get its read-only tools, so
                   the agents that research code search it too.
                 </p>
+                <p className="text-slate-400">
+                  Measured with Rusta {RUSTA_VERSION} and Devscriptor {CURRENT_VERSION}: 4,553
+                  characters of tool definitions and a 6,170-character list, against 55,186
+                  characters for all 76 definitions — about a fifth.
+                </p>
               </div>
             </div>
           </div>
@@ -1880,48 +1890,19 @@ cargo build --release -p rusta-cli --features tui   # with the terminal UI`}</co
         </div>
       </section>
 
-      {/* Sponsorship — optional; the license is the same either way. */}
-      <section className="border-t border-slate-900 py-16">
+      {/* Sponsorship — optional; the license is the same either way. Tiers, funding
+          and the corporate path are on /sponsor/. */}
+      <section className="border-t border-slate-900 py-10">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-3xl rounded-2xl border border-rose-500/20 bg-rose-500/5 p-8 text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-rose-500/10">
-              <HandHeart aria-hidden="true" className="h-6 w-6 text-rose-400" />
-            </div>
-            <h2 className="mb-3 text-2xl font-bold text-white">
-              Rusta is free; help keep it that way
-            </h2>
-            <p className="mx-auto mb-6 max-w-xl text-slate-400">
-              Rusta is {LICENSE_SPDX}, for personal and commercial work alike, with no key and no
-              seats. Sponsorship is optional: it pays for maintenance, signed builds, CI and the
-              benchmark runs, and from $100 a month companies can be listed on the sponsor page
-              and get a best-effort support channel.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <a
-                href="/sponsor/"
-                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-rose-600 to-pink-600 px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-              >
-                <Heart aria-hidden="true" className="h-4 w-4" />
-                Sponsorship tiers
-              </a>
-              <a
-                href={MONTHLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-700"
-              >
-                <Github aria-hidden="true" className="h-4 w-4" />
-                Sponsor on GitHub
-              </a>
-              <a
-                href={CORPORATE_EMAIL_HREF}
-                className="inline-flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-5 py-2.5 text-sm font-medium text-blue-200 transition-colors hover:bg-blue-500/20"
-              >
-                <Building2 aria-hidden="true" className="h-4 w-4" />
-                Corporate sponsorship
-              </a>
-            </div>
-          </div>
+          <p className="mx-auto max-w-3xl text-center text-sm leading-relaxed text-slate-400">
+            Rusta is {LICENSE_SPDX}, for personal and commercial work alike, with no key and no
+            seats. Sponsorship is optional: from $5 a month, it pays for maintenance, signed builds,
+            CI and the benchmark runs — tiers and what they fund are on the{' '}
+            <a href="/sponsor/" className="text-cyan-400 underline underline-offset-4">
+              sponsor page
+            </a>
+            .
+          </p>
         </div>
       </section>
 
@@ -1932,10 +1913,10 @@ cargo build --release -p rusta-cli --features tui   # with the terminal UI`}</co
             <h2 className="mb-4 text-3xl font-bold text-white">Better together</h2>
             <p className="mb-8 text-slate-400">
               Rusta drives the model. Devscriptor gives it a map of your codebase. Install both and
-              the agent starts with 76 code-intelligence tools within reach. Together they solved
-              75.2% of DeepSWE’s long-horizon tasks with Kimi K3.1 Pro, and resolved 75–81% of
-              SWE-bench Multilingual with Kimi, GLM and DeepSeek models, at reasoning effort max
-              and one attempt per task;{' '}
+              the agent starts with 76 code-intelligence tools within reach. Together they solved{' '}
+              {DEEPSWE_SCORE} of DeepSWE’s long-horizon tasks with {DEEPSWE.model.name}, and
+              resolved {SWE_RANGE} of SWE-bench Multilingual with Kimi, GLM and DeepSeek models, at
+              reasoning effort max and one attempt per task;{' '}
               <a href="/benchmarks/" className="text-cyan-400 underline underline-offset-4 hover:text-cyan-300">
                 the benchmarks page
               </a>{' '}

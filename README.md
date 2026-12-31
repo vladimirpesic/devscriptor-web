@@ -39,8 +39,9 @@ be indexed, and only then.
 - `lib/navigation.ts`: the header and footer links.
 - `lib/support.ts`: the two GitHub Sponsors links, probed by `check:downloads`.
 - `lib/sponsorship.ts`: the sponsorship tiers, the funding breakdown, the
-  sponsor FAQ and the corporate contact link — every page that asks for money
-  reads from here. The tiers must match the ones published on GitHub Sponsors.
+  sponsor FAQ and the corporate contact link — the /sponsor/ page and the FAQ
+  read from here, and `sponsorNav` is the footer's sponsor link. The tiers must
+  match the ones published on GitHub Sponsors.
 - `lib/sponsors.ts`: the sponsor wall shown on `/sponsor/`. A logo is a file in
   `public/sponsors/`, never a remote URL: the Content Security Policy allows
   images from this site's origin only.
